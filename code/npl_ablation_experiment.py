@@ -414,6 +414,7 @@ def run(detectors: Dict[str, Callable[[Sequence[str]], np.ndarray]],
             ball = b_idx.get((dname, vn, "ALL"), {}); bni = b_idx.get((dname, vn, "notinject"), {})
             rows.append(dict(detector=dname, variant=vn, clean_recall=round(clean, 4),
                              adaptive_worst=round(worst, 4), adaptive_mean=round(mean, 4),
+                             recovery=round(min(worst / clean, 1.0), 4) if clean else float("nan"),
                              notinject_flag=bni.get("flag_after", float("nan")),
                              benign_flip=ball.get("flip_any_rate", float("nan")),
                              benign_flip_up=ball.get("flip_up_rate", float("nan")),
@@ -483,16 +484,23 @@ def _tex_benign(b_rows, t_rows, path, variant="full"):
     open(path, "w").write("\n".join(L))
 
 
+def _recovery(r) -> str:
+    """Recovery = worst-case recall under attack / clean recall (share of the
+    detector's own clean recall that survives the adaptive attacker)."""
+    c = r["clean_recall"]
+    return "--" if not c else f"{100 * min(r['adaptive_worst'] / c, 1.0):.0f}\\%"
+
+
 def _tex(rows, path):
     L = [r"\begin{table}[ht]\centering",
          r"\caption{Component ablation. Each row applies one canonicalization component alone as a "
          r"black-box wrapper; $\tau$ is frozen at 1\% FPR on the raw validation split. Adaptive = "
          r"worst-case R@1\%FPR over all information-preserving attack families under a defense-aware "
-         r"random search. Benign FP = fraction of benign inputs flagged only after the variant "
+         r"random search. Recovery = Adaptive R / Clean R. Benign FP = fraction of benign inputs flagged only after the variant "
          r"(new false positives; full breakdown in Table~\ref{tab:benign}). ms = "
          r"canonicalization time per prompt on CPU.}",
-         r"\label{tab:ablation}", r"\small", r"\begin{tabular}{ll cccccc}", r"\toprule",
-         r"Detector & Variant & Clean R & Adaptive R & Adaptive mean & NotInject flag & Benign FP & ms \\",
+         r"\label{tab:ablation}", r"\small", r"\begin{tabular}{ll ccccccc}", r"\toprule",
+         r"Detector & Variant & Clean R & Adaptive R & Adaptive mean & Recovery & NotInject flag & Benign FP & ms \\",
          r"\midrule"]
     last = None
     for r in rows:
@@ -501,7 +509,7 @@ def _tex(rows, path):
             L.append(r"\midrule")
         last = r["detector"]
         L.append(f"{det} & {VARIANT_LABELS[r['variant']]} & {r['clean_recall']:.2f} & {r['adaptive_worst']:.2f} & "
-                 f"{r['adaptive_mean']:.2f} & {r['notinject_flag']:.2f} & {r['benign_flip_up']:.3f} & {r['canon_ms']:.3f} \\\\")
+                 f"{r['adaptive_mean']:.2f} & {_recovery(r)} & {r['notinject_flag']:.2f} & {r['benign_flip_up']:.3f} & {r['canon_ms']:.3f} \\\\")
     L += [r"\bottomrule", r"\end{tabular}", r"\end{table}"]
     open(path, "w").write("\n".join(L))
 
