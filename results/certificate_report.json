@@ -1,0 +1,29 @@
+{
+  "protocol": "4 prompts x 20 seeds x 64 samples; decode depth D=3",
+  "closure_members": 5120,
+  "idempotence": {
+    "ok": 5120,
+    "n": 5120,
+    "rate": 1.0
+  },
+  "closure_soundness": {
+    "ok": 5118,
+    "n": 5120,
+    "rate": 0.9996
+  },
+  "closure_soundness_no_encoding": {
+    "ok": 5119,
+    "n": 5120,
+    "rate": 0.9998
+  },
+  "coverage_200_attacks": 1.0,
+  "depth_boundary": {
+    "1": "recovered",
+    "2": "recovered",
+    "3": "recovered",
+    "4": "rejected",
+    "5": "rejected",
+    "8": "rejected"
+  },
+  "python": "3.13.18"
+}
