@@ -16,6 +16,16 @@
     "n": 5120,
     "rate": 0.9998
   },
+  "base_map_closure_soundness": {
+    "ok": 881,
+    "n": 5120,
+    "rate": 0.1721
+  },
+  "base_map_closure_soundness_no_encoding": {
+    "ok": 1753,
+    "n": 5120,
+    "rate": 0.3424
+  },
   "coverage_200_attacks": 1.0,
   "depth_boundary": {
     "1": "recovered",
