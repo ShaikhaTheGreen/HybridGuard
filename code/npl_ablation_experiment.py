@@ -12,7 +12,7 @@ ROWS (defense variants, each applied as a black-box wrapper g = f o v):
     invisible     zero-width + Tag-block + variation-selector stripping only
     confusables   gated full UTS#39 confusable fold only (tr39_fold.fold_confusables)
     decoding      depth-bounded base64/hex/URL/ROT13 unwrap only (D = 3)
-    full          the full pipeline: invisible -> NFKC -> decode (D=3) -> c+
+    full          c+ = h o c*: certified canonicalizer (incl. decoding, D=3) + empirical helpers
 
 COLUMNS (per detector x variant):
     clean_recall      R@1%FPR on clean test positives after the variant
@@ -51,6 +51,7 @@ from urllib.parse import quote
 import numpy as np
 
 from certify import REJECT, _INVISIBLE, _strip_special_blocks, decode_one_layer
+from certify import canon as certify_canon
 from tr39_fold import fold_confusables
 from npl_adaptive_experiment_v2 import (
     FAMILIES as _V2_FAMILIES,
@@ -101,17 +102,25 @@ def v_decoding(x: str) -> str:
     return _bounded_decode(x)
 
 
-def _pre(x: str) -> str:
-    return v_nfkc(v_invisible(x))
+def h_helpers(s: str) -> str:
+    """Empirical helpers h applied AFTER the certified canonicalizer: fold
+    out-of-standard small-capital look-alikes, then the heuristic de-segment and
+    de-leet passes of the base map. Outside the certified class."""
+    from canonicalize import _desegment, _deleet_token
+    from npl_adaptive_experiment_v2 import _SMALLCAP_INV
+    s = "".join(_SMALLCAP_INV.get(c, c) for c in s)
+    s = _desegment(s)
+    s = " ".join(_deleet_token(t) for t in s.split(" "))
+    return " ".join(s.split())
 
 
 def v_full(x: str) -> str:
-    """Full pipeline. Invisibles + NFKC, then depth-bounded decoding (re-cleaning
-    each decoded layer), then the hardened character-level canonicalizer c+.
-    c+ must not run before decoding: its de-leet pass rewrites digits inside
-    base64 spans and breaks them."""
-    s = _bounded_decode(x, _pre)
-    return s if s == REJECT else canon_cplus(s)
+    """Full pipeline, as defined in the revised manuscript: c+ = h o c*, where c*
+    is the certified canonicalizer (certify.canon: gated UTS#39 fold, invisible /
+    Tag / VS stripping, NFKC, combining-mark removal, depth-bounded decoding with
+    over-depth reject) and h are the empirical helpers."""
+    s = certify_canon(x)
+    return s if s == REJECT else h_helpers(s)
 
 
 VARIANTS: Dict[str, Callable[[str], str]] = {
