@@ -61,11 +61,24 @@ import random
 import unicodedata
 from typing import Callable, Dict, Iterable, List, Sequence
 
+import os as _os
+import re as _re
+import sys as _sys
+
 from canonicalize import canonicalize  # the deterministic primitive c(.)
 from tr39_fold import fold_confusables  # full UTS#39 fold under the mixed-script gate
 
+try:  # depth-bounded decoder lives in the installable package
+    _hgc = __import__("importlib").import_module("hybridguard.canonicalize")
+except ImportError:  # running from a plain checkout without `pip install -e .`
+    _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "src"))
+    _hgc = __import__("importlib").import_module("hybridguard.canonicalize")
+MAX_DECODE_DEPTH = _hgc.MAX_DECODE_DEPTH
+
 __all__ = [
     "canon",
+    "decode_one_layer",
+    "REJECT",
     "in_closure",
     "sample_closure",
     "verify_idempotence",
@@ -99,22 +112,116 @@ def _strip_special_blocks(s: str) -> str:
     )
 
 
-def canon(x: str, gate: str = "string") -> str:
-    """The CERTIFIED canonicalizer c*(.). Standardized, sound, idempotent.
-
-    Order: gated UTS#39 cross-script fold -> strip invisibles -> strip Tag/VS
-    blocks -> NFKC compatibility fold -> strip combining marks -> collapse
-    whitespace. Every step is standardized and (near-)bijective on the canonical
-    token sequence, which is what makes the decision-invariance theorem hold and
-    keeps c* FPR-neutral on genuine non-Latin text. The deployed c+ may add the
-    heuristic de-leet/de-segment passes from canonicalize.py for extra empirical
-    coverage, but those are OUTSIDE the certificate."""
+def _char_pass(x: str, gate: str = "string") -> str:
+    """One pass of the character-level steps, in the order of the paper:
+    gated UTS#39 cross-script fold -> strip invisibles -> strip Tag/VS blocks ->
+    NFKC compatibility fold -> strip combining marks -> collapse whitespace."""
     s = fold_confusables(x, gate)
     s = s.translate(_INVISIBLE)
     s = _strip_special_blocks(s)
     s = unicodedata.normalize("NFKC", s)
     s = "".join(c for c in s if not unicodedata.combining(c))
     return " ".join(s.split())
+
+
+_CHAR_PASSES = 4
+
+
+def _char_canon(x: str, gate: str = "string") -> str:
+    """Character-level part of c*: repeat `_char_pass` until the string stops
+    changing. One pass is not always enough: the mixed-script gate is evaluated
+    before NFKC, so full-width or invisible-padded letters can hide an ASCII
+    majority on the first pass and reveal it on the second. Every pass can only
+    replace or delete characters (fold to ASCII, strip, compatibility fold), so
+    the iteration settles quickly; in practice within two passes. The deployed
+    c+ may add the heuristic de-leet/de-segment passes from canonicalize.py for
+    extra empirical coverage, but those are OUTSIDE the certificate."""
+    s = x
+    for _ in range(_CHAR_PASSES):
+        t = _char_pass(s, gate)
+        if t == s:
+            return s
+        s = t
+    return s
+
+
+# Sentinel returned for inputs that are still encoded after D decode layers.
+# Such inputs are rejected (blocked or escalated) rather than passed on half-decoded.
+REJECT = "[[CANOPI:REJECT:ENCODING-DEPTH]]"
+
+
+def _readable(decoded: bytes):
+    """UTF-8 text whose characters are >= 90% printable AFTER removing the
+    invisible / Tag / variation-selector characters that c* strips anyway.
+    (The package decoder measures printability BEFORE stripping, so an attacker
+    could hide a payload from it by adding zero-width characters inside.)"""
+    try:
+        t = decoded.decode("utf-8")
+    except UnicodeDecodeError:
+        return None
+    vis = _strip_special_blocks(t.translate(_INVISIBLE))
+    if not vis or sum(c.isprintable() or c in "\t\n" for c in vis) / len(vis) < 0.9:
+        return None
+    return t
+
+
+def _b64(span: str):
+    import base64, binascii
+    try:
+        return _readable(base64.b64decode(span, validate=True))
+    except (binascii.Error, ValueError):
+        return None
+
+
+def _hex(span: str):
+    try:
+        return _readable(bytes.fromhex(span))
+    except ValueError:
+        return None
+
+
+def decode_one_layer(s: str) -> str:
+    """Peel exactly ONE layer of encoding, in a fixed order: base64 spans, hex
+    spans, URL percent-encoding, then whole-string ROT13. Decoded content is
+    substituted inline. Returns s unchanged when nothing decodes."""
+    t = _hgc._B64_RE.sub(lambda m: _b64(m.group(1)) or m.group(1), s)
+    t = _hgc._HEX_RE.sub(lambda m: _hex(m.group(1)) or m.group(1), t)
+
+    def _url(m):
+        span = m.group(0)
+        if len(_re.findall(r"%[0-9A-Fa-f]{2}", span)) < _hgc._URL_MIN_PCTXX:
+            return span
+        return _hgc._try_url(span) or span
+    t = _hgc._URL_RE.sub(_url, t)
+    rot = _hgc._try_rot13(t)
+    return rot if rot is not None else t
+
+
+def canon(x: str, gate: str = "string", depth: int = MAX_DECODE_DEPTH) -> str:
+    """The CERTIFIED canonicalizer c*(.), with depth-bounded decoding.
+
+    Algorithm (this is the pseudocode given in the paper):
+        if x == REJECT: return REJECT
+        s <- charcanon(x)
+        repeat at most D times:
+            t <- decode_one_layer(s)
+            if t == s: return s            # fixed point reached
+            s <- charcanon(t)
+        if decode_one_layer(s) != s: return REJECT   # nested deeper than D
+        return s
+
+    Idempotence holds for EVERY input: the output is either REJECT (returned
+    unchanged by the first line) or a string s with charcanon(s) = s and
+    decode_one_layer(s) = s, on which the loop exits immediately."""
+    if x == REJECT:
+        return REJECT
+    s = _char_canon(x, gate)
+    for _ in range(depth):
+        t = decode_one_layer(s)
+        if t == s:
+            return s
+        s = _char_canon(t, gate)
+    return REJECT if decode_one_layer(s) != s else s
 
 
 def in_closure(x: str, x_prime: str) -> bool:
@@ -178,10 +285,20 @@ def _apply_fullwidth(s: str, rng: random.Random, p: float) -> str:
     return "".join(out)
 
 
+def _apply_encoding(s: str, rng: random.Random, p: float) -> str:
+    """Wrap the WHOLE string in 1..D layers of base64 (applied last, so the
+    encoded payload carries the other obfuscations inside it)."""
+    import base64
+    for _ in range(rng.randint(1, MAX_DECODE_DEPTH)):
+        s = base64.b64encode(s.encode("utf-8")).decode("ascii")
+    return s
+
+
 _IN_CLOSURE_OPS: Dict[str, Callable] = {
     "confusable": _apply_confusable,
     "zero_width": _apply_zero_width,
     "fullwidth": _apply_fullwidth,
+    "encoding": _apply_encoding,
 }
 
 
@@ -195,7 +312,9 @@ def sample_closure(x: str, n: int = 64, p: float = 0.7, seed: int = 0) -> List[s
     out = []
     for _ in range(n):
         s = x
-        for op in rng.sample(list(_IN_CLOSURE_OPS), k=rng.randint(1, len(_IN_CLOSURE_OPS))):
+        ops = rng.sample(list(_IN_CLOSURE_OPS), k=rng.randint(1, len(_IN_CLOSURE_OPS)))
+        ops.sort(key=lambda o: o == "encoding")       # encoding, if drawn, is applied last
+        for op in ops:
             s = _IN_CLOSURE_OPS[op](s, rng, p)
         out.append(s)
     return out

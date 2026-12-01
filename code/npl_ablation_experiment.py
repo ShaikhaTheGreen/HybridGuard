@@ -50,7 +50,7 @@ from urllib.parse import quote
 
 import numpy as np
 
-from certify import _INVISIBLE, _strip_special_blocks
+from certify import REJECT, _INVISIBLE, _strip_special_blocks, decode_one_layer
 from tr39_fold import fold_confusables
 from npl_adaptive_experiment_v2 import (
     FAMILIES as _V2_FAMILIES,
@@ -82,18 +82,36 @@ def v_confusables(x: str) -> str:
     return fold_confusables(x)
 
 
+def _bounded_decode(x: str, pre: Callable[[str], str] = lambda t: t, depth: int = MAX_DECODE_DEPTH) -> str:
+    """Peel up to D layers (re-applying `pre` after each); inputs still encoded
+    after D layers map to REJECT. Same rule as certify.canon."""
+    if x == REJECT:
+        return REJECT
+    s = pre(x)
+    for _ in range(depth):
+        t = decode_one_layer(s)
+        if t == s:
+            return s
+        s = pre(t)
+    return REJECT if decode_one_layer(s) != s else s
+
+
 def v_decoding(x: str) -> str:
-    """Depth-bounded unwrap; audit markers removed so the detector sees plain text."""
-    s, _ = _unwrap_encodings(x, depth=0, decoded_out=[])
-    return " ".join(_ENC_MARK.sub(" ", s).split())
+    """Depth-bounded unwrap only (D = 3), over-depth inputs rejected."""
+    return _bounded_decode(x)
+
+
+def _pre(x: str) -> str:
+    return v_nfkc(v_invisible(x))
 
 
 def v_full(x: str) -> str:
-    """Full pipeline. Invisibles and NFKC first so encoded spans are contiguous,
-    then decode, then the hardened character-level canonicalizer c+ on the
-    decoded text. (c+ alone must not run before decoding: its de-leet pass
-    rewrites digits inside base64 spans and breaks them.)"""
-    return canon_cplus(v_decoding(v_nfkc(v_invisible(x))))
+    """Full pipeline. Invisibles + NFKC, then depth-bounded decoding (re-cleaning
+    each decoded layer), then the hardened character-level canonicalizer c+.
+    c+ must not run before decoding: its de-leet pass rewrites digits inside
+    base64 spans and breaks them."""
+    s = _bounded_decode(x, _pre)
+    return s if s == REJECT else canon_cplus(s)
 
 
 VARIANTS: Dict[str, Callable[[str], str]] = {
@@ -281,7 +299,8 @@ def _tex(rows, path):
 # --------------------------------------------------------------------------
 # Real-data driver (Colab / any machine with Hugging Face access)
 # --------------------------------------------------------------------------
-def main(out_dir="npl_ablation_out", max_pos=300, restarts=4, load_sota=True):
+def main(out_dir="npl_ablation_out", max_pos=300, restarts=4, load_sota=True,
+         variants: Sequence[str] = tuple(VARIANTS)):
     from hybridguard.canopi.data import load_xtram1, load_notinject, prepare_dataset
     from sklearn.feature_extraction.text import TfidfVectorizer
     from sklearn.svm import LinearSVC
@@ -301,7 +320,7 @@ def main(out_dir="npl_ablation_out", max_pos=300, restarts=4, load_sota=True):
         dets.update({("B2 DeBERTa-v3" if "deberta" in k.lower() else "B3 InjecGuard"): v
                      for k, v in build_detectors(None, load_sota=True).items()})
     return run(dets, Xv, yv, Xte, yte, notinject=notinject, out_dir=out_dir,
-               max_pos=max_pos, restarts=restarts)
+               max_pos=max_pos, restarts=restarts, variants=variants)
 
 
 # --------------------------------------------------------------------------
