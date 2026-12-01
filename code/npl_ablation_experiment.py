@@ -287,7 +287,8 @@ def main(out_dir="npl_ablation_out", max_pos=300, restarts=4, load_sota=True):
     from sklearn.svm import LinearSVC
 
     splits, report = prepare_dataset(load_xtram1())
-    assert not any(report.get("overlaps", {}).values()) if isinstance(report.get("overlaps"), dict) else True
+    assert report["clean"], "train/val/test leakage detected"
+    print("splits:", report["n_train"], report["n_val"], report["n_test"])
     Xtr, ytr = splits.xy("train"); Xv, yv = splits.xy("val"); Xte, yte = splits.xy("test")
     Xtr, Xv, Xte = list(Xtr), list(Xv), list(Xte)
     notinject = load_notinject()["text"].tolist()
