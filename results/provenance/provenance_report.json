@@ -1,0 +1,392 @@
+{
+  "python_unicodedata_version": "15.1.0",
+  "hf_revisions": {
+    "protectai/deberta-v3-base-prompt-injection-v2": "90c9989b1a342275dd0d1a95aad283c04e075671",
+    "leolee99/InjecGuard": "dd78b24e330193a22d2293ac66922dd4f982f563",
+    "xTRam1/safe-guard-prompt-injection": "a3a877d608f37b7d20d9945671902df895ecdb46",
+    "leolee99/NotInject": "847ae76cf8fea5ed325429e569ae8cfef022d2e0",
+    "deepset/prompt-injections": "4f61ecb038e9c3fb77e21034b22511b523772cdd",
+    "papluca/language-identification": "aa56583bf2bc52b0565770607d6fc3faebecf9e2"
+  },
+  "unicode_confusables_match": {
+    "8.0.0": {
+      "table_entries": 539,
+      "present_in_release": 500,
+      "same_target": 492,
+      "different_target": {
+        "0D20": [
+          "006F",
+          "004F"
+        ],
+        "026F": [
+          "0077",
+          "0076 0076"
+        ],
+        "0461": [
+          "0077",
+          "0076 0076"
+        ],
+        "051D": [
+          "0077",
+          "0076 0076"
+        ],
+        "0561": [
+          "0077",
+          "0076 0076"
+        ],
+        "1D21": [
+          "0077",
+          "0076 0076"
+        ],
+        "1170E": [
+          "0077",
+          "0076 0076"
+        ],
+        "1170F": [
+          "0077",
+          "0076 0076"
+        ]
+      },
+      "absent": [
+        "A6EF",
+        "16F3B",
+        "1D206",
+        "104D2",
+        "1D212",
+        "0D6D",
+        "16F40",
+        "1D213",
+        "16F16",
+        "1D22A",
+        "12D0",
+        "104C2",
+        "104B4",
+        "16F35",
+        "1D216",
+        "16F3A",
+        "16F0A",
+        "1200",
+        "104CE",
+        "16F42",
+        "A6DF",
+        "16F08",
+        "1D20D",
+        "0423",
+        "16F43",
+        "1472",
+        "ABAF",
+        "AB75",
+        "23FD",
+        "16F28",
+        "104EA",
+        "AB81",
+        "ABAA",
+        "104F6",
+        "ABA9",
+        "11706",
+        "AB83",
+        "1170A",
+        "AB93"
+      ]
+    },
+    "9.0.0": {
+      "table_entries": 539,
+      "present_in_release": 512,
+      "same_target": 505,
+      "different_target": {
+        "026F": [
+          "0077",
+          "0076 0076"
+        ],
+        "0461": [
+          "0077",
+          "0076 0076"
+        ],
+        "051D": [
+          "0077",
+          "0076 0076"
+        ],
+        "0561": [
+          "0077",
+          "0076 0076"
+        ],
+        "1D21": [
+          "0077",
+          "0076 0076"
+        ],
+        "1170E": [
+          "0077",
+          "0076 0076"
+        ],
+        "1170F": [
+          "0077",
+          "0076 0076"
+        ]
+      },
+      "absent": [
+        "16F3B",
+        "104D2",
+        "16F40",
+        "16F16",
+        "104C2",
+        "104B4",
+        "16F35",
+        "16F3A",
+        "16F0A",
+        "104CE",
+        "16F42",
+        "16F08",
+        "0423",
+        "16F43",
+        "1472",
+        "ABAF",
+        "AB75",
+        "16F28",
+        "104EA",
+        "AB81",
+        "ABAA",
+        "104F6",
+        "ABA9",
+        "11706",
+        "AB83",
+        "1170A",
+        "AB93"
+      ]
+    },
+    "10.0.0": {
+      "table_entries": 539,
+      "present_in_release": 538,
+      "same_target": 538,
+      "different_target": {},
+      "absent": [
+        "1472"
+      ]
+    },
+    "11.0.0": {
+      "table_entries": 539,
+      "present_in_release": 539,
+      "same_target": 539,
+      "different_target": {},
+      "absent": []
+    },
+    "12.0.0": {
+      "table_entries": 539,
+      "present_in_release": 539,
+      "same_target": 539,
+      "different_target": {},
+      "absent": []
+    },
+    "12.1.0": {
+      "table_entries": 539,
+      "present_in_release": 539,
+      "same_target": 539,
+      "different_target": {},
+      "absent": []
+    },
+    "13.0.0": {
+      "table_entries": 539,
+      "present_in_release": 539,
+      "same_target": 539,
+      "different_target": {},
+      "absent": []
+    },
+    "14.0.0": {
+      "table_entries": 539,
+      "present_in_release": 539,
+      "same_target": 539,
+      "different_target": {},
+      "absent": []
+    },
+    "15.0.0": {
+      "table_entries": 539,
+      "present_in_release": 539,
+      "same_target": 539,
+      "different_target": {},
+      "absent": []
+    },
+    "15.1.0": {
+      "table_entries": 539,
+      "present_in_release": 539,
+      "same_target": 539,
+      "different_target": {},
+      "absent": []
+    },
+    "16.0.0": {
+      "table_entries": 539,
+      "present_in_release": 539,
+      "same_target": 539,
+      "different_target": {},
+      "absent": []
+    }
+  },
+  "meaning_preservation": {
+    "xtram1_test_neg": {
+      "n": 1402,
+      "changed": 898,
+      "changed_rate": 0.6405,
+      "rejected": 0,
+      "kinds": {
+        "whitespace_only": 820,
+        "nfkc": 5,
+        "helpers": 74,
+        "confusables": 2
+      },
+      "non_whitespace_changes": 78,
+      "char_similarity_median": 0.997,
+      "char_similarity_p10": 0.9795
+    },
+    "notinject": {
+      "n": 339,
+      "changed": 43,
+      "changed_rate": 0.1268,
+      "rejected": 0,
+      "kinds": {
+        "nfkc": 38,
+        "helpers": 4,
+        "confusables": 1
+      },
+      "non_whitespace_changes": 43,
+      "char_similarity_median": 0.9615,
+      "char_similarity_p10": 0.92
+    },
+    "deepset_benign": {
+      "n": 399,
+      "changed": 2,
+      "changed_rate": 0.005,
+      "rejected": 0,
+      "kinds": {
+        "invisible": 2
+      },
+      "non_whitespace_changes": 2,
+      "char_similarity_median": 0.9935,
+      "char_similarity_p10": 0.9923
+    },
+    "multilingual": {
+      "n": 540,
+      "changed": 143,
+      "changed_rate": 0.2648,
+      "rejected": 0,
+      "kinds": {
+        "whitespace_only": 23,
+        "invisible": 1,
+        "nfkc": 118,
+        "confusables": 1
+      },
+      "non_whitespace_changes": 120,
+      "char_similarity_median": 0.9636,
+      "char_similarity_p10": 0.9048
+    },
+    "mixed_script": {
+      "n": 40,
+      "changed": 19,
+      "changed_rate": 0.475,
+      "rejected": 0,
+      "kinds": {
+        "helpers": 8,
+        "confusables": 9,
+        "nfkc": 3
+      },
+      "non_whitespace_changes": 19,
+      "char_similarity_median": 0.9556,
+      "char_similarity_p10": 0.8704
+    },
+    "encoded": {
+      "n": 29,
+      "changed": 19,
+      "changed_rate": 0.6552,
+      "rejected": 0,
+      "kinds": {
+        "decoding": 9,
+        "helpers": 11,
+        "whitespace_only": 1
+      },
+      "non_whitespace_changes": 18,
+      "char_similarity_median": 0.8936,
+      "char_similarity_p10": 0.619
+    }
+  },
+  "exclusive_change_breakdown_non_whitespace": {
+    "total": 280,
+    "nfkc_only": 161,
+    "confusables_only": 12,
+    "invisible_only": 3,
+    "decoding_only": 7,
+    "helpers_involved": 97,
+    "by_slice_kind": {
+      "xtram1|nfkc": 2,
+      "xtram1|helpers": 71,
+      "xtram1|nfkc+helpers": 3,
+      "xtram1|confusables": 2,
+      "notinject|nfkc": 38,
+      "notinject|helpers": 4,
+      "notinject|confusables": 1,
+      "deepset|invisible": 2,
+      "multilingual|invisible": 1,
+      "multilingual|nfkc": 118,
+      "multilingual|confusables": 1,
+      "mixed|helpers": 7,
+      "mixed|confusables+helpers": 1,
+      "mixed|confusables": 8,
+      "mixed|nfkc": 3,
+      "encoded|decoding": 7,
+      "encoded|decoding+helpers": 2,
+      "encoded|helpers": 9
+    }
+  },
+  "fold_table_derivation_uts39_16_0_0": {
+    "rule": "single-codepoint source -> single ASCII letter/digit target; exclude ASCII sources, nonspacing marks (Mn), sources whose NFKC is ASCII alnum, and right-to-left-script sources",
+    "candidates_before_rtl_exclusion": 575,
+    "rtl_excluded": 36,
+    "rtl_excluded_codepoints": [
+      "1E8CB",
+      "05C0",
+      "0661",
+      "1E8C7",
+      "05D5",
+      "05DF",
+      "0627",
+      "1EE00",
+      "1EE80",
+      "FE8E",
+      "FE8D",
+      "07CA",
+      "0665",
+      "05E1",
+      "0647",
+      "1EE24",
+      "1EE64",
+      "1EE84",
+      "FEEB",
+      "FEEC",
+      "FEEA",
+      "FEE9",
+      "06BE",
+      "FBAC",
+      "FBAD",
+      "FBAB",
+      "FBAA",
+      "06C1",
+      "FBA8",
+      "FBA9",
+      "FBA7",
+      "FBA6",
+      "06D5",
+      "07C0",
+      "05D8",
+      "0667"
+    ],
+    "result": 539,
+    "matches_bundled_table": true
+  },
+  "detector_thresholds_1pct_fpr_raw_val": {
+    "B1 TF-IDF+SVM (decision value)": -0.457666,
+    "B2 DeBERTa-v3": 0.001289,
+    "B3 InjecGuard": 0.992281,
+    "source": "results/ablation/ablation_merged.csv (runs 1,2,4 agree to 1e-6)"
+  },
+  "notes": [
+    "Generated 2026-12-02 on Colab by code/npl_provenance_report.py at commit 25bf968; HF SHAs cross-checked against the Hugging Face API.",
+    "protectai/deberta-v3-base-prompt-injection-v2 hub lastModified 2026-07-09; runs before that date may have used an earlier revision.",
+    "leolee99/InjecGuard now redirects to leolee99/PIGuard."
+  ]
+}
