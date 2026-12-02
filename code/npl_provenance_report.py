@@ -27,7 +27,7 @@ import urllib.request
 MODELS = ["protectai/deberta-v3-base-prompt-injection-v2", "leolee99/InjecGuard"]
 DATASETS = ["xTRam1/safe-guard-prompt-injection", "leolee99/NotInject",
             "deepset/prompt-injections", "papluca/language-identification"]
-UNICODE_VERSIONS = ["11.0.0", "12.0.0", "12.1.0", "13.0.0", "14.0.0", "15.0.0", "15.1.0", "16.0.0"]
+UNICODE_VERSIONS = ["8.0.0", "9.0.0", "10.0.0", "11.0.0", "12.0.0", "12.1.0", "13.0.0", "14.0.0", "15.0.0", "15.1.0", "16.0.0"]
 
 
 def hf_revisions():
@@ -74,8 +74,11 @@ def unicode_version_match():
         C = _parse_confusables(text)
         present = [k for k in T if k in C]
         agree = [k for k in present if C[k] == T[k]]
+        cp = lambda s: " ".join("%04X" % ord(c) for c in s)
         res[v] = {"table_entries": len(T), "present_in_release": len(present),
-                  "same_target": len(agree)}
+                  "same_target": len(agree),
+                  "different_target": {cp(k): [cp(T[k]), cp(C[k])] for k in present if C[k] != T[k]},
+                  "absent": [cp(k) for k in T if k not in C]}
     return res
 
 
