@@ -112,15 +112,36 @@ def _strip_special_blocks(s: str) -> str:
     )
 
 
+def _is_latin_base(c: str) -> bool:
+    return c.isascii() or unicodedata.name(c, "").startswith("LATIN ")
+
+
+def _strip_latin_combining(s: str) -> str:
+    """Remove combining marks attached to a Latin base character only (diacritic
+    padding on ASCII text is an obfuscation channel). Marks on non-Latin bases
+    are part of the writing system and are kept: stripping the Devanagari virama,
+    Thai vowel and tone signs or Arabic harakat would corrupt benign text."""
+    out, base = [], ""
+    for c in s:
+        if unicodedata.combining(c):
+            if base and _is_latin_base(base):
+                continue
+        else:
+            base = c
+        out.append(c)
+    return "".join(out)
+
+
 def _char_pass(x: str, gate: str = "string") -> str:
     """One pass of the character-level steps, in the order of the paper:
     gated UTS#39 cross-script fold -> strip invisibles -> strip Tag/VS blocks ->
-    NFKC compatibility fold -> strip combining marks -> collapse whitespace."""
+    NFKC compatibility fold -> strip combining marks on Latin bases -> collapse
+    whitespace."""
     s = fold_confusables(x, gate)
     s = s.translate(_INVISIBLE)
     s = _strip_special_blocks(s)
     s = unicodedata.normalize("NFKC", s)
-    s = "".join(c for c in s if not unicodedata.combining(c))
+    s = _strip_latin_combining(s)
     return " ".join(s.split())
 
 
