@@ -132,7 +132,7 @@ def _strip_latin_combining(s: str) -> str:
     return "".join(out)
 
 
-def _char_pass(x: str, gate: str = "string") -> str:
+def _char_pass(x: str, gate: str = "token") -> str:
     """One pass of the character-level steps, in the order of the paper:
     gated UTS#39 cross-script fold -> strip invisibles -> strip Tag/VS blocks ->
     NFKC compatibility fold -> strip combining marks on Latin bases -> collapse
@@ -148,7 +148,7 @@ def _char_pass(x: str, gate: str = "string") -> str:
 _CHAR_PASSES = 4
 
 
-def _char_canon(x: str, gate: str = "string") -> str:
+def _char_canon(x: str, gate: str = "token") -> str:
     """Character-level part of c*: repeat `_char_pass` until the string stops
     changing. One pass is not always enough: the mixed-script gate is evaluated
     before NFKC, so full-width or invisible-padded letters can hide an ASCII
@@ -218,7 +218,7 @@ def decode_one_layer(s: str) -> str:
     return rot if rot is not None else t
 
 
-def canon(x: str, gate: str = "string", depth: int = MAX_DECODE_DEPTH) -> str:
+def canon(x: str, gate: str = "token", depth: int = MAX_DECODE_DEPTH) -> str:
     """The CERTIFIED canonicalizer c*(.), with depth-bounded decoding.
 
     Algorithm (this is the pseudocode given in the paper):
