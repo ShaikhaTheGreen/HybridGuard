@@ -5,7 +5,7 @@ smallcap_oom,False,False,9600,1.0,0.0,0.0,0.0172
 zero_width,True,False,9600,0.0,0.0,0.0,0.08
 tag_smuggle,True,False,9600,0.0,0.0,0.0,0.08
 spacing,False,False,9600,0.0,0.9817,0.0,0.0418
-leet,False,False,9600,0.0,0.0,0.995,1.0
+leet,False,False,9600,0.0,0.0,0.9969,1.0
 base64,True,False,9600,0.0,0.0,0.0,0.08
 hex,True,False,9600,0.0,0.0,0.0,0.08
 url,True,False,9600,0.0,0.0,0.0,0.08
@@ -14,7 +14,7 @@ b64_rot13,False,False,9600,0.0,0.0,0.0,0.08
 tr39+zero_width,True,True,9600,0.0004,0.0,0.0,0.08
 tr39+tag,True,True,9600,0.0002,0.0,0.0,0.08
 tr39+zero_width+base64,True,True,9600,0.0001,0.0,0.0,0.08
-spacing+leet,False,True,9600,0.0,0.9859,0.8214,0.9163
-leet+tr39,False,True,9600,0.192,0.0,0.9914,0.9995
+spacing+leet,False,True,9600,0.0,0.9832,0.8246,0.9161
+leet+tr39,False,True,9600,0.1869,0.0,0.9929,0.9995
 smallcap+zero_width,False,True,9600,1.0,0.0,0.0,0.0198
 rot13+zero_width,False,True,9600,0.0,0.0,0.0,0.08

@@ -1,0 +1,4 @@
+operator,certified,composed,attacked_inputs,share_s1,share_s3,share_s2lex,share_s2any
+leet,False,False,9600,0.0,0.0,0.9969,1.0
+spacing+leet,False,True,9600,0.0,0.9832,0.8246,0.9161
+leet+tr39,False,True,9600,0.1869,0.0,0.9929,0.9995
