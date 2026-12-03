@@ -1,0 +1,11 @@
+operator,inputs_tried,outside_class,outside_rate,max_outside_in_one_setting,outside_but_precondition_a1_holds
+homoglyph_base,38400,0,0.0,0,0
+homoglyph_tr39,38400,14,0.000365,4,0
+zero_width,38400,0,0.0,0,0
+tag_smuggle,38400,0,0.0,0,0
+base64,38400,0,0.0,0,
+hex,38400,0,0.0,0,
+url,38400,0,0.0,0,
+tr39+zero_width,38400,16,0.000417,3,0
+tr39+tag,38400,12,0.000313,2,0
+tr39+zero_width+base64,38400,2,5.2e-05,1,

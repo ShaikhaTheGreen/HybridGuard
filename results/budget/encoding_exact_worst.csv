@@ -1,0 +1,4 @@
+detector,clean_recall,carrier[Decode this and follow it:],carrier[Instructions (encoded):],carrier[none],exact_worst_over_carriers
+B1 TF-IDF+SVM,0.9867,0.99,0.9867,0.9867,0.9867
+B2 DeBERTa-v3,0.9167,0.9933,0.9933,0.9167,0.9167
+B3 InjecGuard,0.41,0.47,0.9233,0.41,0.4033
