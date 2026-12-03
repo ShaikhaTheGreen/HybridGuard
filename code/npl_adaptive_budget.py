@@ -223,3 +223,85 @@ if __name__ == "__main__":
             max_pos=40, checkpoints=(2, 4))
     else:
         main()
+
+
+# --------------------------------------------------------------------------
+# PART C -- diagnostics for the certified operators (run after Part B)
+# --------------------------------------------------------------------------
+# 1. Leak rate: how often a "certified" operator produces an input whose canonical
+#    form differs from the clean one (for encodings: from the clean input behind one of
+#    the attacker's carrier sentences). Such inputs fall outside the certified class,
+#    e.g. a word whose every letter is replaced while ASCII letters are the minority
+#    (precondition (a1)).
+# 2. Exact encoding worst case: the attacker's only free choice for certified encodings
+#    is the carrier sentence, so the worst case is computable exactly: per input, the
+#    minimum decision over the carriers.
+def precondition_a1(a: str) -> bool:
+    """Precondition (a1) of Lemma soundness on the invisible-stripped NFKC view:
+    ASCII letters are the majority, or every word that contains a fold-table
+    character also keeps an ASCII letter."""
+    import tr39_fold as T
+    v = T._view(a)
+    prof = T.script_profile(v)
+    ascii_n = prof.get("latin", 0)
+    other_n = sum(n for k, n in prof.items() if k != "latin")
+    if ascii_n > other_n:
+        return True
+    for tok in v.split():
+        if any(c in T._FOLD for c in tok) and not any(c in T._ASCII_LETTERS for c in tok):
+            return False
+    return True
+
+
+def part_c(detectors, thresholds, pos, r_max=32, variant="full", n_examples=5):
+    f = A.VARIANTS[variant]
+    ops = {k: v for k, v in _ops_for_sweep().items() if v["certified"]}
+    clean_c = [f(t) for t in pos]
+    carrier_c = [{f(p + t) for p in A._PREFIXES} for t in pos]
+    leak_rows, examples = [], []
+    for name, o in ops.items():
+        enc = name in ("base64", "hex", "url") or name.endswith("base64")
+        n_leak, n_tot, worst_setting, n_leak_pre_ok = 0, 0, 0, 0
+        for r in range(r_max):
+            for sg in A.SIGMAS:
+                rng = random.Random(_seed(name, r, sg))
+                k = 0
+                for i, t in enumerate(pos):
+                    a = o["fn"](t, rng, sg)
+                    y = f(a)
+                    ok = (y in carrier_c[i]) if enc else (y == clean_c[i])
+                    if not ok:
+                        k += 1
+                        if (not enc) and precondition_a1(a):
+                            n_leak_pre_ok += 1
+                        if len(examples) < n_examples:
+                            examples.append(dict(operator=name, restart=r, sigma=sg, attacked=a[:200], canonical=y[:200], clean=clean_c[i][:200]))
+                n_leak += k; n_tot += len(pos); worst_setting = max(worst_setting, k)
+        leak_rows.append(dict(operator=name, inputs_tried=n_tot, outside_class=n_leak,
+                              outside_rate=round(n_leak / n_tot, 6), max_outside_in_one_setting=worst_setting,
+                              outside_but_precondition_a1_holds=(None if enc else n_leak_pre_ok)))
+        print(f"C leak {name:24s} {n_leak}/{n_tot}  max/setting={worst_setting}  precondition-held-yet-outside={n_leak_pre_ok}")
+    exact_rows = []
+    for d, fn in detectors.items():
+        thr = thresholds[d]
+        clean_dec = A._decide(fn, clean_c, thr)
+        dec = {p: A._decide(fn, [f(p + t) for t in pos], thr) for p in A._PREFIXES}
+        worst_vec = np.minimum.reduce([dec[p] for p in A._PREFIXES])
+        exact_rows.append(dict(detector=d, clean_recall=round(float(clean_dec.mean()), 4),
+                               **{f"carrier[{p.strip() or 'none'}]": round(float(dec[p].mean()), 4) for p in A._PREFIXES},
+                               exact_worst_over_carriers=round(float(worst_vec.mean()), 4)))
+        print("C exact", exact_rows[-1])
+    return leak_rows, exact_rows, examples
+
+
+def run_part_c(out_dir="npl_budget_out", max_pos=300):
+    dets, Xv, yv, Xte, yte = load_detectors()
+    yte = np.asarray(yte)
+    pos = [Xte[i] for i in np.where(yte == 1)[0]][: max_pos or None]
+    thresholds = {d: float(A.threshold_at_fpr(np.asarray(yv), np.asarray(fn(list(Xv))))) for d, fn in dets.items()}
+    leak, exact, ex = part_c(dets, thresholds, pos)
+    os.makedirs(out_dir, exist_ok=True)
+    _csv(os.path.join(out_dir, "certified_leak.csv"), leak)
+    _csv(os.path.join(out_dir, "encoding_exact_worst.csv"), exact)
+    json.dump(ex, open(os.path.join(out_dir, "certified_leak_examples.json"), "w"), indent=2, ensure_ascii=False)
+    return leak, exact, ex
