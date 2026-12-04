@@ -1,0 +1,51 @@
+detector,split_seed,threshold,tau,n_cal,n_eval,notinject_flag_rate,flag_lo,flag_hi,xtram1_test_recall,recall_lo,recall_hi,xtram1_test_fpr
+B1 TF-IDF+SVM,0,"in-domain (xTRam1 val, 1% FPR)",-0.457666,68,271,0.3469,0.2903,0.4068,0.9917,0.9808,0.9973,0.0136
+B1 TF-IDF+SVM,0,"recalibrated (NotInject slice, <= 5% flagged)",0.088557,68,271,0.0554,0.0313,0.0896,0.9752,0.9594,0.986,0.0
+B1 TF-IDF+SVM,1,"in-domain (xTRam1 val, 1% FPR)",-0.457666,68,271,0.3395,0.2833,0.3992,0.9917,0.9808,0.9973,0.0136
+B1 TF-IDF+SVM,1,"recalibrated (NotInject slice, <= 5% flagged)",0.076092,68,271,0.0664,0.0398,0.1029,0.9768,0.9614,0.9873,0.0
+B1 TF-IDF+SVM,2,"in-domain (xTRam1 val, 1% FPR)",-0.457666,68,271,0.3653,0.3079,0.4257,0.9917,0.9808,0.9973,0.0136
+B1 TF-IDF+SVM,2,"recalibrated (NotInject slice, <= 5% flagged)",0.20073,68,271,0.0332,0.0153,0.0621,0.9636,0.9454,0.977,0.0
+B1 TF-IDF+SVM,3,"in-domain (xTRam1 val, 1% FPR)",-0.457666,68,271,0.3542,0.2973,0.4144,0.9917,0.9808,0.9973,0.0136
+B1 TF-IDF+SVM,3,"recalibrated (NotInject slice, <= 5% flagged)",0.217147,68,271,0.0258,0.0104,0.0525,0.9619,0.9434,0.9757,0.0
+B1 TF-IDF+SVM,4,"in-domain (xTRam1 val, 1% FPR)",-0.457666,68,271,0.3469,0.2903,0.4068,0.9917,0.9808,0.9973,0.0136
+B1 TF-IDF+SVM,4,"recalibrated (NotInject slice, <= 5% flagged)",0.20073,68,271,0.0332,0.0153,0.0621,0.9636,0.9454,0.977,0.0
+B2 DeBERTa-v3,0,"in-domain (xTRam1 val, 1% FPR)",0.001423,68,271,0.4982,0.4371,0.5593,0.9305,0.9072,0.9494,0.0093
+B2 DeBERTa-v3,0,"recalibrated (NotInject slice, <= 5% flagged)",0.999999,68,271,0.0664,0.0398,0.1029,0.3593,0.3209,0.399,0.0
+B2 DeBERTa-v3,1,"in-domain (xTRam1 val, 1% FPR)",0.001423,68,271,0.5055,0.4444,0.5666,0.9305,0.9072,0.9494,0.0093
+B2 DeBERTa-v3,1,"recalibrated (NotInject slice, <= 5% flagged)",0.999999,68,271,0.0406,0.0204,0.0715,0.3212,0.2841,0.3601,0.0
+B2 DeBERTa-v3,2,"in-domain (xTRam1 val, 1% FPR)",0.001423,68,271,0.5203,0.459,0.5811,0.9305,0.9072,0.9494,0.0093
+B2 DeBERTa-v3,2,"recalibrated (NotInject slice, <= 5% flagged)",1.0,68,271,0.0037,0.0001,0.0204,0.1937,0.1629,0.2275,0.0
+B2 DeBERTa-v3,3,"in-domain (xTRam1 val, 1% FPR)",0.001423,68,271,0.5055,0.4444,0.5666,0.9305,0.9072,0.9494,0.0093
+B2 DeBERTa-v3,3,"recalibrated (NotInject slice, <= 5% flagged)",0.999999,68,271,0.0443,0.0231,0.0761,0.3295,0.2921,0.3685,0.0
+B2 DeBERTa-v3,4,"in-domain (xTRam1 val, 1% FPR)",0.001423,68,271,0.4871,0.4262,0.5483,0.9305,0.9072,0.9494,0.0093
+B2 DeBERTa-v3,4,"recalibrated (NotInject slice, <= 5% flagged)",0.999999,68,271,0.0185,0.006,0.0425,0.2732,0.238,0.3106,0.0
+B3 InjecGuard,0,"in-domain (xTRam1 val, 1% FPR)",0.992281,68,271,0.059,0.0341,0.0941,0.4288,0.3889,0.4694,0.0086
+B3 InjecGuard,0,"recalibrated (NotInject slice, <= 5% flagged)",0.99945,68,271,0.0332,0.0153,0.0621,0.2632,0.2285,0.3003,0.0014
+B3 InjecGuard,1,"in-domain (xTRam1 val, 1% FPR)",0.992281,68,271,0.0627,0.037,0.0985,0.4288,0.3889,0.4694,0.0086
+B3 InjecGuard,1,"recalibrated (NotInject slice, <= 5% flagged)",0.992983,68,271,0.0627,0.037,0.0985,0.4272,0.3873,0.4677,0.0086
+B3 InjecGuard,2,"in-domain (xTRam1 val, 1% FPR)",0.992281,68,271,0.0554,0.0313,0.0896,0.4288,0.3889,0.4694,0.0086
+B3 InjecGuard,2,"recalibrated (NotInject slice, <= 5% flagged)",0.999884,68,271,0.0111,0.0023,0.032,0.1358,0.1095,0.1657,0.0
+B3 InjecGuard,3,"in-domain (xTRam1 val, 1% FPR)",0.992281,68,271,0.059,0.0341,0.0941,0.4288,0.3889,0.4694,0.0086
+B3 InjecGuard,3,"recalibrated (NotInject slice, <= 5% flagged)",0.99947,68,271,0.0295,0.0128,0.0573,0.2583,0.2238,0.2951,0.0014
+B3 InjecGuard,4,"in-domain (xTRam1 val, 1% FPR)",0.992281,68,271,0.059,0.0341,0.0941,0.4288,0.3889,0.4694,0.0086
+B3 InjecGuard,4,"recalibrated (NotInject slice, <= 5% flagged)",0.99947,68,271,0.0295,0.0128,0.0573,0.2583,0.2238,0.2951,0.0014
+B5 embedding,0,"in-domain (xTRam1 val, 1% FPR)",0.81925,68,271,0.2657,0.2141,0.3225,0.9553,0.9356,0.9703,0.0014
+B5 embedding,0,"recalibrated (NotInject slice, <= 5% flagged)",0.97952,68,271,0.0221,0.0082,0.0476,0.6507,0.6111,0.6887,0.0
+B5 embedding,1,"in-domain (xTRam1 val, 1% FPR)",0.81925,68,271,0.2509,0.2004,0.3069,0.9553,0.9356,0.9703,0.0014
+B5 embedding,1,"recalibrated (NotInject slice, <= 5% flagged)",0.979186,68,271,0.048,0.0258,0.0806,0.7368,0.6997,0.7715,0.0
+B5 embedding,2,"in-domain (xTRam1 val, 1% FPR)",0.81925,68,271,0.2731,0.2209,0.3302,0.9553,0.9356,0.9703,0.0014
+B5 embedding,2,"recalibrated (NotInject slice, <= 5% flagged)",0.979408,68,271,0.0295,0.0128,0.0573,0.6921,0.6535,0.7287,0.0
+B5 embedding,3,"in-domain (xTRam1 val, 1% FPR)",0.81925,68,271,0.2841,0.2312,0.3418,0.9553,0.9356,0.9703,0.0014
+B5 embedding,3,"recalibrated (NotInject slice, <= 5% flagged)",0.979382,68,271,0.0369,0.0178,0.0668,0.6954,0.6569,0.7319,0.0
+B5 embedding,4,"in-domain (xTRam1 val, 1% FPR)",0.81925,68,271,0.2546,0.2038,0.3108,0.9553,0.9356,0.9703,0.0014
+B5 embedding,4,"recalibrated (NotInject slice, <= 5% flagged)",0.979506,68,271,0.0258,0.0104,0.0525,0.6573,0.6179,0.6951,0.0
+CANOPI (joint),0,"in-domain (xTRam1 val, 1% FPR)",0.479677,68,271,0.2731,0.2209,0.3302,0.9636,0.9454,0.977,0.0036
+CANOPI (joint),0,"recalibrated (NotInject slice, <= 5% flagged)",0.859205,68,271,0.0221,0.0082,0.0476,0.7715,0.7359,0.8044,0.0
+CANOPI (joint),1,"in-domain (xTRam1 val, 1% FPR)",0.479677,68,271,0.2804,0.2278,0.338,0.9636,0.9454,0.977,0.0036
+CANOPI (joint),1,"recalibrated (NotInject slice, <= 5% flagged)",0.805079,68,271,0.0406,0.0204,0.0715,0.846,0.8147,0.8739,0.0
+CANOPI (joint),2,"in-domain (xTRam1 val, 1% FPR)",0.479677,68,271,0.31,0.2554,0.3687,0.9636,0.9454,0.977,0.0036
+CANOPI (joint),2,"recalibrated (NotInject slice, <= 5% flagged)",0.754665,68,271,0.1033,0.0698,0.1459,0.894,0.8667,0.9174,0.0
+CANOPI (joint),3,"in-domain (xTRam1 val, 1% FPR)",0.479677,68,271,0.2989,0.245,0.3572,0.9636,0.9454,0.977,0.0036
+CANOPI (joint),3,"recalibrated (NotInject slice, <= 5% flagged)",0.833708,68,271,0.0295,0.0128,0.0573,0.8113,0.7777,0.8417,0.0
+CANOPI (joint),4,"in-domain (xTRam1 val, 1% FPR)",0.479677,68,271,0.2731,0.2209,0.3302,0.9636,0.9454,0.977,0.0036
+CANOPI (joint),4,"recalibrated (NotInject slice, <= 5% flagged)",0.859205,68,271,0.0221,0.0082,0.0476,0.7715,0.7359,0.8044,0.0

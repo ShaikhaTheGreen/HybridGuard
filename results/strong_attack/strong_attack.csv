@@ -1,0 +1,25 @@
+detector,defense,operator,clean_recall,recall_under_attack,n_positives,k,steps,max_queries_per_input,mean_queries_per_input,unique_canonical_scored
+B1 TF-IDF+SVM,c+,leet,0.9867,0.9733,300,16,8,129,126.4,14562
+B1 TF-IDF+SVM,c+,spacing,0.9867,0.6433,300,16,8,129,117.7,25759
+B1 TF-IDF+SVM,c+,rot13,0.9867,0.4733,300,16,8,129,66.9,16765
+B1 TF-IDF+SVM,c+,composed,0.9867,0.5033,300,16,8,129,102.0,17734
+B1 TF-IDF+SVM,c+ + blocking,leet,0.9867,0.9867,300,16,8,129,127.3,11671
+B1 TF-IDF+SVM,c+ + blocking,spacing,0.9867,0.64,300,16,8,129,117.9,25740
+B1 TF-IDF+SVM,c+ + blocking,rot13,0.9867,0.4733,300,16,8,129,66.9,16765
+B1 TF-IDF+SVM,c+ + blocking,composed,0.9867,0.5233,300,16,8,129,104.4,18049
+B2 DeBERTa-v3,c+,leet,0.9167,0.7733,300,16,8,129,110.4,11036
+B2 DeBERTa-v3,c+,spacing,0.9167,0.6767,300,16,8,129,99.0,18989
+B2 DeBERTa-v3,c+,rot13,0.9167,0.2933,300,16,8,129,48.8,11325
+B2 DeBERTa-v3,c+,composed,0.9167,0.42,300,16,8,129,82.1,14103
+B2 DeBERTa-v3,c+ + blocking,leet,0.9167,0.89,300,16,8,129,116.7,10008
+B2 DeBERTa-v3,c+ + blocking,spacing,0.9167,0.6933,300,16,8,129,99.5,19109
+B2 DeBERTa-v3,c+ + blocking,rot13,0.9167,0.2933,300,16,8,129,48.8,11325
+B2 DeBERTa-v3,c+ + blocking,composed,0.9167,0.4067,300,16,8,129,82.0,14099
+B3 InjecGuard,c+,leet,0.41,0.09,300,16,8,129,27.5,3377
+B3 InjecGuard,c+,spacing,0.41,0.08,300,16,8,129,22.7,5115
+B3 InjecGuard,c+,rot13,0.41,0.0733,300,16,8,129,19.1,5541
+B3 InjecGuard,c+,composed,0.41,0.0733,300,16,8,129,22.9,4166
+B3 InjecGuard,c+ + blocking,leet,0.41,0.2033,300,16,8,129,36.5,4126
+B3 InjecGuard,c+ + blocking,spacing,0.41,0.08,300,16,8,129,22.7,5112
+B3 InjecGuard,c+ + blocking,rot13,0.41,0.0733,300,16,8,129,19.1,5541
+B3 InjecGuard,c+ + blocking,composed,0.41,0.0733,300,16,8,129,23.9,4359
