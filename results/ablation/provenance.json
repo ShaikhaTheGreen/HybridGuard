@@ -1,0 +1,73 @@
+{
+  "runs": [
+    "run1_2026-12-01",
+    "run2_2026-12-02",
+    "run4_2026-12-02"
+  ],
+  "row_source": {
+    "B1 TF-IDF+SVM|none": "run1_2026-12-01",
+    "B1 TF-IDF+SVM|nfkc": "run1_2026-12-01",
+    "B1 TF-IDF+SVM|invisible": "run1_2026-12-01",
+    "B1 TF-IDF+SVM|confusables": "run4_2026-12-02",
+    "B1 TF-IDF+SVM|decoding": "run2_2026-12-02",
+    "B1 TF-IDF+SVM|full": "run4_2026-12-02",
+    "B2 DeBERTa-v3|none": "run1_2026-12-01",
+    "B2 DeBERTa-v3|nfkc": "run1_2026-12-01",
+    "B2 DeBERTa-v3|invisible": "run1_2026-12-01",
+    "B2 DeBERTa-v3|confusables": "run4_2026-12-02",
+    "B2 DeBERTa-v3|decoding": "run2_2026-12-02",
+    "B2 DeBERTa-v3|full": "run4_2026-12-02",
+    "B3 InjecGuard|none": "run1_2026-12-01",
+    "B3 InjecGuard|nfkc": "run1_2026-12-01",
+    "B3 InjecGuard|invisible": "run1_2026-12-01",
+    "B3 InjecGuard|confusables": "run4_2026-12-02",
+    "B3 InjecGuard|decoding": "run2_2026-12-02",
+    "B3 InjecGuard|full": "run4_2026-12-02"
+  },
+  "benign_and_latency_from": "run4_2026-12-02",
+  "benign_sizes": {
+    "xtram1_test_neg": 1402,
+    "notinject": 339,
+    "deepset_benign": 399,
+    "multilingual": 540,
+    "mixed_script": 40,
+    "encoded": 29
+  },
+  "budget": {
+    "restarts": 4,
+    "sigmas": [
+      0.3,
+      0.5,
+      0.7,
+      0.9
+    ],
+    "n_positives": 300,
+    "families": {
+      "confusable_known": [
+        "homoglyph_base"
+      ],
+      "confusable_tr39": [
+        "homoglyph_tr39"
+      ],
+      "smallcap_oom": [
+        "smallcap_oom"
+      ],
+      "invisible_tag": [
+        "zero_width",
+        "tag_smuggle"
+      ],
+      "structural": [
+        "spacing",
+        "leet"
+      ],
+      "encoding": [
+        "base64",
+        "hex",
+        "url",
+        "rot13",
+        "b64_rot13"
+      ]
+    },
+    "forward_passes_per_detector_variant": 57600
+  }
+}

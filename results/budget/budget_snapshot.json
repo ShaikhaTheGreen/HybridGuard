@@ -1,0 +1,55 @@
+{
+  "thresholds": {
+    "B1 TF-IDF+SVM": -0.45766567351025483,
+    "B2 DeBERTa-v3": 0.0012892078375443816,
+    "B3 InjecGuard": 0.9922811388969421
+  },
+  "n_positives": 300,
+  "sigmas": [
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "checkpoints_restarts": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "base_restarts": 4,
+  "certified_ops": [
+    "base64",
+    "hex",
+    "homoglyph_base",
+    "homoglyph_tr39",
+    "tag_smuggle",
+    "tr39+tag",
+    "tr39+zero_width",
+    "tr39+zero_width+base64",
+    "url",
+    "zero_width"
+  ],
+  "empirical_ops": [
+    "b64_rot13",
+    "leet",
+    "leet+tr39",
+    "rot13",
+    "rot13+zero_width",
+    "smallcap+zero_width",
+    "smallcap_oom",
+    "spacing",
+    "spacing+leet"
+  ],
+  "composed": [
+    "tr39+zero_width",
+    "tr39+tag",
+    "tr39+zero_width+base64",
+    "spacing+leet",
+    "leet+tr39",
+    "smallcap+zero_width",
+    "rot13+zero_width"
+  ],
+  "detector_calls_per_operator_at_max": 38400,
+  "note": "Part B caches detector scores by canonical text; certified operators collapse to few unique canonical texts. Seeds identical to the ablation, so R=4 reproduces it."
+}

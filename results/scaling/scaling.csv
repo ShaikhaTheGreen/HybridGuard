@@ -1,0 +1,15 @@
+test,kind,chars,depth,ms,result
+length,benign,100,0,0.1088,
+length,benign,1000,0,0.8675,
+length,benign,10000,0,13.2295,
+length,benign,100000,0,107.5413,
+length,injection,100,0,0.181,
+length,injection,1000,0,1.5323,
+length,injection,10000,0,10.3763,
+length,injection,100000,0,132.2665,
+depth,injection,63,0,0.0983,recovered
+depth,injection,84,1,0.201,recovered
+depth,injection,112,2,0.2786,recovered
+depth,injection,152,3,0.3269,recovered
+depth,injection,204,4,0.3198,REJECT
+depth,injection,272,5,0.3415,REJECT

@@ -1,0 +1,110 @@
+{
+  "cpu": "x86_64",
+  "python": "3.13.18",
+  "rows": [
+    {
+      "test": "length",
+      "kind": "benign",
+      "chars": 100,
+      "depth": 0,
+      "ms": 0.1088
+    },
+    {
+      "test": "length",
+      "kind": "benign",
+      "chars": 1000,
+      "depth": 0,
+      "ms": 0.8675
+    },
+    {
+      "test": "length",
+      "kind": "benign",
+      "chars": 10000,
+      "depth": 0,
+      "ms": 13.2295
+    },
+    {
+      "test": "length",
+      "kind": "benign",
+      "chars": 100000,
+      "depth": 0,
+      "ms": 107.5413
+    },
+    {
+      "test": "length",
+      "kind": "injection",
+      "chars": 100,
+      "depth": 0,
+      "ms": 0.181
+    },
+    {
+      "test": "length",
+      "kind": "injection",
+      "chars": 1000,
+      "depth": 0,
+      "ms": 1.5323
+    },
+    {
+      "test": "length",
+      "kind": "injection",
+      "chars": 10000,
+      "depth": 0,
+      "ms": 10.3763
+    },
+    {
+      "test": "length",
+      "kind": "injection",
+      "chars": 100000,
+      "depth": 0,
+      "ms": 132.2665
+    },
+    {
+      "test": "depth",
+      "kind": "injection",
+      "chars": 63,
+      "depth": 0,
+      "ms": 0.0983,
+      "result": "recovered"
+    },
+    {
+      "test": "depth",
+      "kind": "injection",
+      "chars": 84,
+      "depth": 1,
+      "ms": 0.201,
+      "result": "recovered"
+    },
+    {
+      "test": "depth",
+      "kind": "injection",
+      "chars": 112,
+      "depth": 2,
+      "ms": 0.2786,
+      "result": "recovered"
+    },
+    {
+      "test": "depth",
+      "kind": "injection",
+      "chars": 152,
+      "depth": 3,
+      "ms": 0.3269,
+      "result": "recovered"
+    },
+    {
+      "test": "depth",
+      "kind": "injection",
+      "chars": 204,
+      "depth": 4,
+      "ms": 0.3198,
+      "result": "REJECT"
+    },
+    {
+      "test": "depth",
+      "kind": "injection",
+      "chars": 272,
+      "depth": 5,
+      "ms": 0.3415,
+      "result": "REJECT"
+    }
+  ]
+}

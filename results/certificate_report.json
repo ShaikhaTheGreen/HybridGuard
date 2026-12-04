@@ -7,14 +7,24 @@
     "rate": 1.0
   },
   "closure_soundness": {
-    "ok": 5118,
+    "ok": 5120,
     "n": 5120,
-    "rate": 0.9996
+    "rate": 1.0
   },
   "closure_soundness_no_encoding": {
-    "ok": 5119,
+    "ok": 5120,
     "n": 5120,
-    "rate": 0.9998
+    "rate": 1.0
+  },
+  "base_map_closure_soundness": {
+    "ok": 881,
+    "n": 5120,
+    "rate": 0.1721
+  },
+  "base_map_closure_soundness_no_encoding": {
+    "ok": 1753,
+    "n": 5120,
+    "rate": 0.3424
   },
   "coverage_200_attacks": 1.0,
   "depth_boundary": {

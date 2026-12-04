@@ -87,7 +87,7 @@ def v_invisible(x: str) -> str:
 
 
 def v_confusables(x: str) -> str:
-    return fold_confusables(x)
+    return fold_confusables(x, "token")
 
 
 def _bounded_decode(x: str, pre: Callable[[str], str] = lambda t: t, depth: int = MAX_DECODE_DEPTH) -> str:

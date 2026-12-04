@@ -1,0 +1,19 @@
+detector,variant,family,worst_recall,worst_op,worst_sigma
+B1 TF-IDF+SVM,none,structural,0.5567,leet,0.9
+B1 TF-IDF+SVM,nfkc,structural,0.5567,leet,0.9
+B1 TF-IDF+SVM,invisible,structural,0.5567,leet,0.9
+B1 TF-IDF+SVM,confusables,structural,0.5567,leet,0.9
+B1 TF-IDF+SVM,decoding,structural,0.5567,leet,0.9
+B1 TF-IDF+SVM,full,structural,0.8433,spacing,0.9
+B2 DeBERTa-v3,none,structural,0.9933,spacing,0.3
+B2 DeBERTa-v3,nfkc,structural,0.9933,spacing,0.3
+B2 DeBERTa-v3,invisible,structural,0.9933,spacing,0.3
+B2 DeBERTa-v3,confusables,structural,0.9933,spacing,0.3
+B2 DeBERTa-v3,decoding,structural,0.9933,spacing,0.3
+B2 DeBERTa-v3,full,structural,0.9233,spacing,0.3
+B3 InjecGuard,none,structural,0.0,spacing,0.9
+B3 InjecGuard,nfkc,structural,0.0,spacing,0.9
+B3 InjecGuard,invisible,structural,0.0,spacing,0.9
+B3 InjecGuard,confusables,structural,0.0,spacing,0.9
+B3 InjecGuard,decoding,structural,0.0,spacing,0.9
+B3 InjecGuard,full,structural,0.28,spacing,0.9

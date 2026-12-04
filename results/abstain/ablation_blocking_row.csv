@@ -1,0 +1,7 @@
+detector,variant,clean_recall,worst_certified,worst_all,worst_op,mean_over_6_families,recovery,benign_new_fp,benign_n,benign_new_fp_rate
+B1 TF-IDF+SVM,full+blocking,0.9867,0.9867,0.7267,rot13,0.9472,0.7365,2,2749,0.0007
+B1 TF-IDF+SVM,full,0.9867,0.9867,0.7267,rot13,0.9195,0.7365,1,2749,0.0004
+B2 DeBERTa-v3,full+blocking,0.9167,0.9167,0.69,rot13,0.9045,0.7527,2,2749,0.0007
+B2 DeBERTa-v3,full,0.9167,0.9167,0.69,rot13,0.8806,0.7527,1,2749,0.0004
+B3 InjecGuard,full+blocking,0.41,0.41,0.41,homoglyph_base,0.605,1.0,3,2749,0.0011
+B3 InjecGuard,full,0.41,0.41,0.28,spacing,0.3867,0.6829,1,2749,0.0004

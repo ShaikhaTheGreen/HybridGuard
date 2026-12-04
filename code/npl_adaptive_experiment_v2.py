@@ -123,7 +123,11 @@ def op_spacing(s, rng, sigma):
 
 
 def op_leet(s, rng, sigma):
-    return perturb(s, "leet", sigma)
+    # Uses the search's seeded rng. (Before 2026-12-03 this called
+    # canonicalize.perturb, which seeds from Python's per-process salted hash(),
+    # so leet attacks varied between runs and did not change across restarts.)
+    from canonicalize import _LEET_INV
+    return "".join(_LEET_INV[c] if (c in _LEET_INV and rng.random() < sigma) else c for c in s)
 
 
 def op_paraphrase(s, rng, sigma):

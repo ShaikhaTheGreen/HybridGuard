@@ -1,0 +1,56 @@
+{
+  "detectors": {
+    "B1 TF-IDF+SVM": {
+      "auroc_test": 0.9985,
+      "thr_1pct": -0.4576656218218494,
+      "recall_test_at_thr": 0.9917,
+      "fpr_test_at_thr": 0.0136,
+      "score_min": -1.9615558867200822,
+      "score_max": 2.481352682336661
+    },
+    "B2 DeBERTa-v3": {
+      "auroc_test": 0.9923,
+      "thr_1pct": 0.0012892078375443816,
+      "recall_test_at_thr": 0.9305,
+      "fpr_test_at_thr": 0.01,
+      "score_min": 7.540992896792886e-07,
+      "score_max": 0.9999997615814209
+    },
+    "B3 InjecGuard": {
+      "auroc_test": 0.9115,
+      "thr_1pct": 0.9922811388969421,
+      "recall_test_at_thr": 0.4272,
+      "fpr_test_at_thr": 0.0093,
+      "score_min": 9.14388510864228e-06,
+      "score_max": 0.99996018409729,
+      "recall_test_at_0_5": 0.6093,
+      "fpr_test_at_0_5": 0.0499
+    }
+  },
+  "xtram1_sizes": {
+    "raw": 10296,
+    "after_sha256": 10137,
+    "after_simhash": 10034,
+    "simhash_max_hamming": 3,
+    "simhash_shingle": "word bigrams, 64-bit"
+  },
+  "timing_ms": {
+    "n": 2749,
+    "c_plus": {
+      "ms_per_prompt_median": 0.546,
+      "runs": [
+        0.536,
+        0.546,
+        0.557
+      ]
+    },
+    "abstain_core_s2lex": {
+      "ms_per_prompt_median": 0.529,
+      "runs": [
+        0.524,
+        0.53,
+        0.529
+      ]
+    }
+  }
+}
