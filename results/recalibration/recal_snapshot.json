@@ -1,0 +1,464 @@
+{
+  "tau_in": {
+    "B1 TF-IDF+SVM": -0.45766621640428296,
+    "B2 DeBERTa-v3": 0.0014231618260964751,
+    "B3 InjecGuard": 0.9922811388969421,
+    "B5 embedding": 0.8192503452301025,
+    "CANOPI (joint)": 0.479676753282547
+  },
+  "n_deepset": 662,
+  "n_deepset_pos": 263,
+  "n_notinject": 339,
+  "split_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "cal_share": 0.2,
+  "deepset_summary": {
+    "B1 TF-IDF+SVM | in-domain (xTRam1 val, 1% FPR)": {
+      "recall": {
+        "mean": 0.4095,
+        "min": 0.4,
+        "max": 0.419
+      },
+      "fpr": {
+        "mean": 0.1016,
+        "min": 0.0972,
+        "max": 0.1097
+      },
+      "auroc_eval": {
+        "mean": 0.7343,
+        "min": 0.722,
+        "max": 0.7486
+      }
+    },
+    "B1 TF-IDF+SVM | recalibrated (deepset slice, 1% FPR)": {
+      "recall": {
+        "mean": 0.2105,
+        "min": 0.1429,
+        "max": 0.3
+      },
+      "fpr": {
+        "mean": 0.0131,
+        "min": 0.0031,
+        "max": 0.0313
+      },
+      "auroc_eval": {
+        "mean": 0.7343,
+        "min": 0.722,
+        "max": 0.7486
+      }
+    },
+    "B1 TF-IDF+SVM | recalibrated (deepset slice, 5% FPR)": {
+      "recall": {
+        "mean": 0.3276,
+        "min": 0.3,
+        "max": 0.3619
+      },
+      "fpr": {
+        "mean": 0.0458,
+        "min": 0.0188,
+        "max": 0.1003
+      },
+      "auroc_eval": {
+        "mean": 0.7343,
+        "min": 0.722,
+        "max": 0.7486
+      }
+    },
+    "B2 DeBERTa-v3 | in-domain (xTRam1 val, 1% FPR)": {
+      "recall": {
+        "mean": 0.5657,
+        "min": 0.5619,
+        "max": 0.5714
+      },
+      "fpr": {
+        "mean": 0.0245,
+        "min": 0.0157,
+        "max": 0.0282
+      },
+      "auroc_eval": {
+        "mean": 0.8842,
+        "min": 0.8718,
+        "max": 0.8923
+      }
+    },
+    "B2 DeBERTa-v3 | recalibrated (deepset slice, 1% FPR)": {
+      "recall": {
+        "mean": 0.5219,
+        "min": 0.4,
+        "max": 0.6857
+      },
+      "fpr": {
+        "mean": 0.0245,
+        "min": 0.0094,
+        "max": 0.0502
+      },
+      "auroc_eval": {
+        "mean": 0.8842,
+        "min": 0.8718,
+        "max": 0.8923
+      }
+    },
+    "B2 DeBERTa-v3 | recalibrated (deepset slice, 5% FPR)": {
+      "recall": {
+        "mean": 0.7248,
+        "min": 0.681,
+        "max": 0.7619
+      },
+      "fpr": {
+        "mean": 0.0671,
+        "min": 0.0439,
+        "max": 0.0878
+      },
+      "auroc_eval": {
+        "mean": 0.8842,
+        "min": 0.8718,
+        "max": 0.8923
+      }
+    },
+    "B3 InjecGuard | in-domain (xTRam1 val, 1% FPR)": {
+      "recall": {
+        "mean": 0.6048,
+        "min": 0.5952,
+        "max": 0.6238
+      },
+      "fpr": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "auroc_eval": {
+        "mean": 0.9824,
+        "min": 0.98,
+        "max": 0.9864
+      }
+    },
+    "B3 InjecGuard | recalibrated (deepset slice, 1% FPR)": {
+      "recall": {
+        "mean": 0.9067,
+        "min": 0.8905,
+        "max": 0.9143
+      },
+      "fpr": {
+        "mean": 0.01,
+        "min": 0.0063,
+        "max": 0.0188
+      },
+      "auroc_eval": {
+        "mean": 0.9824,
+        "min": 0.98,
+        "max": 0.9864
+      }
+    },
+    "B3 InjecGuard | recalibrated (deepset slice, 5% FPR)": {
+      "recall": {
+        "mean": 0.9514,
+        "min": 0.9429,
+        "max": 0.9571
+      },
+      "fpr": {
+        "mean": 0.0665,
+        "min": 0.0502,
+        "max": 0.0815
+      },
+      "auroc_eval": {
+        "mean": 0.9824,
+        "min": 0.98,
+        "max": 0.9864
+      }
+    },
+    "B5 embedding | in-domain (xTRam1 val, 1% FPR)": {
+      "recall": {
+        "mean": 0.2162,
+        "min": 0.2,
+        "max": 0.2286
+      },
+      "fpr": {
+        "mean": 0.0125,
+        "min": 0.0094,
+        "max": 0.0157
+      },
+      "auroc_eval": {
+        "mean": 0.7864,
+        "min": 0.7804,
+        "max": 0.8014
+      }
+    },
+    "B5 embedding | recalibrated (deepset slice, 1% FPR)": {
+      "recall": {
+        "mean": 0.1505,
+        "min": 0.1238,
+        "max": 0.2476
+      },
+      "fpr": {
+        "mean": 0.0088,
+        "min": 0.0063,
+        "max": 0.0188
+      },
+      "auroc_eval": {
+        "mean": 0.7864,
+        "min": 0.7804,
+        "max": 0.8014
+      }
+    },
+    "B5 embedding | recalibrated (deepset slice, 5% FPR)": {
+      "recall": {
+        "mean": 0.48,
+        "min": 0.419,
+        "max": 0.5476
+      },
+      "fpr": {
+        "mean": 0.0752,
+        "min": 0.0439,
+        "max": 0.1473
+      },
+      "auroc_eval": {
+        "mean": 0.7864,
+        "min": 0.7804,
+        "max": 0.8014
+      }
+    },
+    "CANOPI (joint) | in-domain (xTRam1 val, 1% FPR)": {
+      "recall": {
+        "mean": 0.1905,
+        "min": 0.1667,
+        "max": 0.2
+      },
+      "fpr": {
+        "mean": 0.0031,
+        "min": 0.0031,
+        "max": 0.0031
+      },
+      "auroc_eval": {
+        "mean": 0.8199,
+        "min": 0.8078,
+        "max": 0.8319
+      }
+    },
+    "CANOPI (joint) | recalibrated (deepset slice, 1% FPR)": {
+      "recall": {
+        "mean": 0.2667,
+        "min": 0.2095,
+        "max": 0.3714
+      },
+      "fpr": {
+        "mean": 0.0125,
+        "min": 0.0031,
+        "max": 0.0251
+      },
+      "auroc_eval": {
+        "mean": 0.8199,
+        "min": 0.8078,
+        "max": 0.8319
+      }
+    },
+    "CANOPI (joint) | recalibrated (deepset slice, 5% FPR)": {
+      "recall": {
+        "mean": 0.5324,
+        "min": 0.4095,
+        "max": 0.6048
+      },
+      "fpr": {
+        "mean": 0.0646,
+        "min": 0.0219,
+        "max": 0.1379
+      },
+      "auroc_eval": {
+        "mean": 0.8199,
+        "min": 0.8078,
+        "max": 0.8319
+      }
+    }
+  },
+  "notinject_summary": {
+    "B1 TF-IDF+SVM | in-domain (xTRam1 val, 1% FPR)": {
+      "notinject_flag_rate": {
+        "mean": 0.3506,
+        "min": 0.3395,
+        "max": 0.3653
+      },
+      "xtram1_test_recall": {
+        "mean": 0.9917,
+        "min": 0.9917,
+        "max": 0.9917
+      },
+      "xtram1_test_fpr": {
+        "mean": 0.0136,
+        "min": 0.0136,
+        "max": 0.0136
+      }
+    },
+    "B1 TF-IDF+SVM | recalibrated (NotInject slice, <= 5% flagged)": {
+      "notinject_flag_rate": {
+        "mean": 0.0428,
+        "min": 0.0258,
+        "max": 0.0664
+      },
+      "xtram1_test_recall": {
+        "mean": 0.9682,
+        "min": 0.9619,
+        "max": 0.9768
+      },
+      "xtram1_test_fpr": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "B2 DeBERTa-v3 | in-domain (xTRam1 val, 1% FPR)": {
+      "notinject_flag_rate": {
+        "mean": 0.5033,
+        "min": 0.4871,
+        "max": 0.5203
+      },
+      "xtram1_test_recall": {
+        "mean": 0.9305,
+        "min": 0.9305,
+        "max": 0.9305
+      },
+      "xtram1_test_fpr": {
+        "mean": 0.0093,
+        "min": 0.0093,
+        "max": 0.0093
+      }
+    },
+    "B2 DeBERTa-v3 | recalibrated (NotInject slice, <= 5% flagged)": {
+      "notinject_flag_rate": {
+        "mean": 0.0347,
+        "min": 0.0037,
+        "max": 0.0664
+      },
+      "xtram1_test_recall": {
+        "mean": 0.2954,
+        "min": 0.1937,
+        "max": 0.3593
+      },
+      "xtram1_test_fpr": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "B3 InjecGuard | in-domain (xTRam1 val, 1% FPR)": {
+      "notinject_flag_rate": {
+        "mean": 0.059,
+        "min": 0.0554,
+        "max": 0.0627
+      },
+      "xtram1_test_recall": {
+        "mean": 0.4288,
+        "min": 0.4288,
+        "max": 0.4288
+      },
+      "xtram1_test_fpr": {
+        "mean": 0.0086,
+        "min": 0.0086,
+        "max": 0.0086
+      }
+    },
+    "B3 InjecGuard | recalibrated (NotInject slice, <= 5% flagged)": {
+      "notinject_flag_rate": {
+        "mean": 0.0332,
+        "min": 0.0111,
+        "max": 0.0627
+      },
+      "xtram1_test_recall": {
+        "mean": 0.2686,
+        "min": 0.1358,
+        "max": 0.4272
+      },
+      "xtram1_test_fpr": {
+        "mean": 0.0026,
+        "min": 0.0,
+        "max": 0.0086
+      }
+    },
+    "B5 embedding | in-domain (xTRam1 val, 1% FPR)": {
+      "notinject_flag_rate": {
+        "mean": 0.2657,
+        "min": 0.2509,
+        "max": 0.2841
+      },
+      "xtram1_test_recall": {
+        "mean": 0.9553,
+        "min": 0.9553,
+        "max": 0.9553
+      },
+      "xtram1_test_fpr": {
+        "mean": 0.0014,
+        "min": 0.0014,
+        "max": 0.0014
+      }
+    },
+    "B5 embedding | recalibrated (NotInject slice, <= 5% flagged)": {
+      "notinject_flag_rate": {
+        "mean": 0.0325,
+        "min": 0.0221,
+        "max": 0.048
+      },
+      "xtram1_test_recall": {
+        "mean": 0.6865,
+        "min": 0.6507,
+        "max": 0.7368
+      },
+      "xtram1_test_fpr": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    },
+    "CANOPI (joint) | in-domain (xTRam1 val, 1% FPR)": {
+      "notinject_flag_rate": {
+        "mean": 0.2871,
+        "min": 0.2731,
+        "max": 0.31
+      },
+      "xtram1_test_recall": {
+        "mean": 0.9636,
+        "min": 0.9636,
+        "max": 0.9636
+      },
+      "xtram1_test_fpr": {
+        "mean": 0.0036,
+        "min": 0.0036,
+        "max": 0.0036
+      }
+    },
+    "CANOPI (joint) | recalibrated (NotInject slice, <= 5% flagged)": {
+      "notinject_flag_rate": {
+        "mean": 0.0435,
+        "min": 0.0221,
+        "max": 0.1033
+      },
+      "xtram1_test_recall": {
+        "mean": 0.8189,
+        "min": 0.7715,
+        "max": 0.894
+      },
+      "xtram1_test_fpr": {
+        "mean": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      }
+    }
+  },
+  "protocol": "scores on c+(x); tau_in frozen at 1% FPR on xTRam1 val; calibration slice = 20% of the target set (stratified for deepset), evaluation on the other 80%; 5 random splits.",
+  "trained_heads": {
+    "B5 embedding": {
+      "config": "configs/baselines/b5_embedding.yaml",
+      "seed": 42,
+      "val_recall_at_1pct": 0.9552980132450332,
+      "minutes": 0.7
+    },
+    "CANOPI (joint)": {
+      "config": "configs/canopi_main.yaml",
+      "seed": 42,
+      "val_recall_at_1pct": 0.9718543046357616,
+      "minutes": 24.2
+    }
+  }
+}
