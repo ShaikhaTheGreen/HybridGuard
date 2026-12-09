@@ -4,8 +4,9 @@ Headline results of the revised manuscript *"Certified Canonicalization: A Detec
 
 ## What is guaranteed, and under which conditions
 
-- **Theorem 1 (decision invariance) is conditional.** For any detector placed after the certified canonicalizer c\*, an obfuscation inside the canonical closure cannot turn a detected input into a missed one. It says nothing about inputs that the detector misses before obfuscation.
-- **Lemma 2 (closure soundness)** proves that an independently specified attack class lies inside the closure. The class covers UTS #39 confusable substitution under precondition (a1), invisible and Tag characters, compatibility forms, and base64, hex or URL encoding nested up to D = 3 layers in one scheme. The lemma needs the clean text to contain no character of the fold table (for example, ASCII text).
+- **Proposition 1 (decision invariance) is conditional.** For any detector placed after the certified canonicalizer c\*, an obfuscation inside the canonical closure cannot turn a detected input into a missed one. It says nothing about inputs that the detector misses before obfuscation.
+- **Theorem 1 (closure soundness)** proves that an independently specified attack class lies inside the closure. The class covers UTS #39 confusable substitution under precondition (a1), invisible and Tag characters, compatibility forms, and base64, hex or URL encoding nested up to D = 3 layers in one scheme. The lemma needs the clean text to contain no character of the fold table (for example, ASCII text).
+- **Tightness (results/tightness/).** Violating any one of five hypotheses of Theorem 1 (fold-free clean text, depth, minimum length, whitespace-separated span, the (a1) gate condition) breaks recovery. No counterexample was found for the one-scheme and encoding-last hypotheses: mixed-scheme nesting with every layer at the minimum length is recovered 3,803/3,803, and all 366 mixed-scheme failures have a short layer.
 - **Outside the class there is no certificate.** That covers fully substituted single-script words, look-alikes outside the table, deeper nesting (rejected), short or mixed-scheme encodings, ROT13, leet, spacing and paraphrase. These are evaluated empirically.
 
 ## Certificate checks (`results/certificate_report.json`)
