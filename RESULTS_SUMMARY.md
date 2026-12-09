@@ -30,6 +30,10 @@ Headline results of the revised manuscript *"Certified Canonicalization: A Detec
 - The attacker is a defense-aware random search with up to eight times the base budget.
 - On the certified families, every detector stays within 0.01 of its clean recall.
 - Outside the class, the paper reports the worst case the search found, which includes composed attacks.
+- Two attacks outside the original operator set (`results/uncertified/`): whole-word look-alike substitution,
+  optionally padded with genuine Cyrillic letters, and per-word base64 or hex. The padded variant evades the
+  blocking rule S1-S3 (B3 recall 0.00 at 8x). The opt-in signals S4 and S5 in `code/abstain.py` restore B3 to
+  0.34 (clean 0.41) and block 1 more of 2,749 benign inputs. They are heuristics, not guarantees.
 
 ## Learned head
 
