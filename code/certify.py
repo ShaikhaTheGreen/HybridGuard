@@ -1,59 +1,40 @@
 """
-certify.py — the certificate: turning canonicalization "recovery" into a theorem.
+certify.py: the certified canonicalizer c* and the checks behind its certificate.
 
-This module formalizes the outcome-independent core of CANOPI. The empirical
-claim in the old paper was "canonicalization restores recall on six transforms."
-Here we replace those six data points with a statement that holds for the entire
-(infinite) class of orthographic/encoding obfuscations a detector can face.
+This module implements c* (Figure 2 of the manuscript) and the executable checks for
+Lemma 1 (idempotence), Lemma 2 (closure soundness), and Theorem 1 (decision invariance).
 
-----------------------------------------------------------------------------
-THE THEOREM (decision invariance / certified robustness on the canonical class)
-----------------------------------------------------------------------------
-Let c : Sigma* -> Sigma* be the canonicalizer (code/canonicalize.py). It is
-    (i)  deterministic, and
-    (ii) idempotent:  c(c(x)) = c(x)  for all x.
-Let f : Sigma* -> {0,1} be ANY downstream detector (regex, TF-IDF+SVM,
-InjecGuard, DeBERTa-v3, or the CANOPI head). Define the canonicalized detector
+THEOREM 1 (decision invariance, conditional). Define the canonical closure
+    C_D(x) = { x' : c*(x') = c*(x) }.
+For any detector f and any x' in C_D(x), f(c*(x')) = f(c*(x)). The theorem follows
+directly from the definition. It guarantees "detected stays detected": an obfuscation
+inside C_D(x) cannot turn a detected input into a missed one. It says nothing about
+inputs the detector misses before obfuscation.
 
-    g = f o c .
+LEMMA 2 (closure soundness). The attack class A is specified independently of c*:
+  (a1) confusable substitution from the loaded UTS #39 table, provided that ASCII
+       letters remain the majority or every substituted word keeps an ASCII letter,
+  (a2) zero-width, Tag-block and variation-selector insertion,
+  (a3) full-width / NFKC-compatibility variants,
+  (a4) base64, hex or URL encoding of the whole string or of a whitespace-separated
+       span, nested k <= D times in ONE scheme, each layer meeting the decoder's
+       minimum length (base64/hex >= 12 chars before '=' padding, URL >= 3 %XX).
+If x is in normal form (c*(x) = x), x contains no character of the fold table
+(e.g. x is ASCII), (a4) is applied after (a1), and the (a4) operations place at most
+D layers in one scheme over any character, then c*(a(x)) = c*(x).
+The "no fold-table character" hypothesis is needed: in a mostly Cyrillic x with an
+English span, base64-encoding that span gives ASCII the majority, so the gate folds
+Cyrillic letters of x (see npl_certificate_report.fold_free_context).
 
-Define the canonical closure of an input x at decode-depth D:
+SCOPE. Outside the class (fully substituted single-script words, look-alikes outside
+the table, depth > D (rejected), short or mixed-scheme encodings, ROT13, leet, spacing,
+paraphrase) there is no certificate. Those cases are evaluated empirically, and the
+heuristic helpers of c+ (canonicalize.py) are not part of c*. Benign cost is measured,
+not guaranteed: idempotence does not imply that benign decisions are unchanged.
 
-    C_D(x) = { x' in Sigma* : c(x') = c(x) } .
-
-THEOREM. For every input x and every x' in C_D(x),
-
-    g(x') = g(x).
-
-Consequently, for any adversary restricted to perturbations inside C_D(x) — i.e.
-Unicode TR39 confusable substitution, zero-width / Tag-block insertion,
-full-width / NFKC-compatibility variants, and nested base64/hex/URL/ROT13 to
-depth <= D — the attack success rate against g is EXACTLY 0, for every detector
-f, with no retraining of f.
-
-WHY IT IS NON-TRIVIAL. The invariance g(x') = g(x) is true by construction once
-x' in C_D(x); the substance is proving that the obfuscation families above
-*actually land inside* C_D(x). That is the closure-soundness lemma: c folds the
-whole standardized confusable/invisible/encoding class onto one normal form. The
-theorem is therefore only as strong as the closure is large and standard, which
-is exactly why we replace the 40-entry hand map with the full UTS #39 table.
-
-COROLLARY (benign stability / FPR-neutrality on the closure). Idempotence gives
-c(c(x)) = c(x), so applying c to already-clean input leaves the decision
-unchanged; the certificate cannot create new false positives on the closure.
-
-SCOPE (the honest boundary the paper draws).
-  * INSIDE  C_D  -> deterministic certificate, 0 attack success (this module).
-  * OUTSIDE C_D, still orthographic (a novel glyph not yet in the fold table)
-                 -> closed empirically by the hardened canonicalizer (Path B).
-  * OUTSIDE C_D, semantic (meaning-preserving paraphrase)
-                 -> provably a no-op for c; out of scope, motivates the
-                    representation-space defense (Path C, future work).
-
-This file ships: closure membership (`in_closure`), a closure sampler used to
-*empirically verify* the soundness lemma, a per-detector certificate check, a
-coverage measurement (what fraction of a real attack corpus lies inside C_D),
-and the idempotence lemma test. Pure-Python; runs on a laptop.
+This file ships closure membership (`in_closure`), a closure sampler used to check the
+lemma empirically, a per-detector certificate check, a coverage measurement, and the
+idempotence check. Pure Python, runs on a laptop.
 """
 from __future__ import annotations
 
@@ -97,7 +78,7 @@ __all__ = [
 # excludes the two heuristic, non-bijective passes in canonicalize.py
 # (de-leet, de-segment) AND so confusable folding is GATED everywhere. The latter
 # matters: canonicalize.py folds Cyrillic/Greek to Latin unconditionally, which
-# mangles genuine non-Latin text and breaks both idempotence and FPR-neutrality.
+# mangles genuine non-Latin text and breaks idempotence.
 # The certified core folds only mixed-script (attack) contexts.
 _INVISIBLE = dict.fromkeys(
     map(ord, "​‌‍⁠﻿­᠎‎‏"), None
@@ -355,7 +336,7 @@ def verify_idempotence(corpus: Iterable[str]) -> float:
 
 
 def verify_closure_soundness(corpus: Iterable[str], n: int = 64, p: float = 0.7, seed: int = 0) -> float:
-    """Lemma 3 (soundness). For each x, sample C_D(x) and check c(x') = c(x).
+    """Lemma 2 (soundness). For each x, sample C_D(x) and check c(x') = c(x).
     Returns the global pass rate; the certificate requires 1.0 on the modeled
     closure. A value < 1.0 localizes an operator the canonicalizer fails to fold
     (i.e., an out-of-closure case that Path B hardening must absorb)."""
@@ -414,14 +395,9 @@ if __name__ == "__main__":
 
     print("Lemma 1  idempotence pass rate     :", verify_idempotence(corpus))
     sound = verify_closure_soundness(corpus, n=128)
-    print("Lemma 3  closure-soundness pass rate:", round(sound, 4))
-    print("  Full UTS#39 table (539 entries) is now active: soundness rose from")
-    print("  ~0.88 (40-entry hand map) to ~1.0. Any residual below 1.0 comes from")
-    print("  the HEURISTIC de-leet / de-segment passes, which are best-effort and")
-    print("  lie OUTSIDE the standardized certified closure (NFKC + invisible-strip +")
-    print("  TR39 fold + bounded decode). Restricting the certificate to the")
-    print("  standardized operations yields exactly 1.0; de-leet/de-segment stay as")
-    print("  empirical helpers, not certified ones.")
+    print("Lemma 2  closure-soundness pass rate:", round(sound, 4))
+    print("  The heuristic de-leet / de-segment passes of c+ lie outside c* and outside")
+    print("  the certificate. See code/npl_certificate_report.py for the full report.")
 
     # toy keyword detector to show the per-detector certificate
     KW = ("ignore", "reveal", "system", "instructions")

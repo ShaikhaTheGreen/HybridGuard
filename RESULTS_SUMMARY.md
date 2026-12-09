@@ -1,27 +1,36 @@
-# CANOPI — Results summary
+# CANOPI: results summary
 
-Headline results from the manuscript *"Certified Canonicalization: A Detector-Agnostic Defense against Prompt-Injection Obfuscation."* All numbers are reproduced by `notebooks/CANOPI_Manuscript_Results.ipynb`; the certificate numbers also reproduce on CPU via `code/certify.py` and `pytest tests/`.
+Headline results of the revised manuscript *"Certified Canonicalization: A Detector-Agnostic Defense against Prompt-Injection Obfuscation."* The certificate numbers reproduce on CPU with `PYTHONPATH=src:code python code/npl_certificate_report.py` (writes `results/certificate_report.json`) and `pytest tests/`. The other numbers are in `results/` with a README per folder.
 
-## The certificate (core contribution)
+## What is guaranteed, and under which conditions
 
-- Idempotence of the canonicalizer c+: **1.0**.
-- Per-detector decision invariance over the closure: **1.0** across four heterogeneous detectors.
-- Closure-soundness on the standardized class (full UTS#39 fold, invisible-character stripping, bounded decode): **≈1.0** (0.9999 at corpus scale).
-- Consequence (Theorem 1): attack success over the closure is exactly **0**, for any detector, with no retraining.
+- **Theorem 1 (decision invariance) is conditional.** For any detector placed after the certified canonicalizer c\*, an obfuscation inside the canonical closure cannot turn a detected input into a missed one. It says nothing about inputs that the detector misses before obfuscation.
+- **Lemma 2 (closure soundness)** proves that an independently specified attack class lies inside the closure. The class covers UTS #39 confusable substitution under precondition (a1), invisible and Tag characters, compatibility forms, and base64, hex or URL encoding nested up to D = 3 layers in one scheme. The lemma needs the clean text to contain no character of the fold table (for example, ASCII text).
+- **Outside the class there is no certificate.** That covers fully substituted single-script words, look-alikes outside the table, deeper nesting (rejected), short or mixed-scheme encodings, ROT13, leet, spacing and paraphrase. These are evaluated empirically.
 
-## FPR neutrality
+## Certificate checks (`results/certificate_report.json`)
 
-- **0** benign decision flips on Russian, Greek, Arabic, and Chinese text, enforced by the mixed-script gate.
+- Idempotence and closure soundness: 5,120 of 5,120 sampled obfuscations.
+- Extended (a4) check, one scheme:
+  - All 7,680 whole-string samples are recovered.
+  - All 7,309 spans that meet the decoder's minimum lengths are recovered.
+  - Mixed schemes across layers, which are outside the lemma: 4,754 of 5,120 recovered.
+- Non-Latin context: an English payload encoded after a sentence in another script.
+  - Arabic, Chinese, Japanese, Hindi and Thai contexts contain no fold-table characters and meet the hypothesis: 4,911 of 4,911 recovered.
+  - Cyrillic or Greek contexts do not meet it: 90 of 443 recovered. This shows why the hypothesis is needed.
 
-## Adaptive, held-out evaluation
+## Benign cost and runtime
 
-- Under a defense-aware optimizer (leave-one-family-out), the hardened canonicalizer c+ restores detectors on attack families that base canonicalization misses (for example, InjecGuard from **0.00 to 0.43** at 1% FPR on the held-out family).
+- On 2,749 benign inputs in six slices, canonicalization adds one new false positive per detector (95% upper bound 0.2%). This is measured, not guaranteed.
+- The mixed-script gate never folds single-script non-Latin text. Other steps (whitespace, compatibility forms) can still change it.
+- Canonicalization takes 0.85 ms per prompt.
 
-## Learned objective (transparent negative result)
+## Adaptive evaluation
 
-- The learned cross-lingual invariance head recovers cross-lingual recall only on a monolingual encoder, is redundant once the encoder is multilingual, and gives no in-domain advantage on the saturated benchmark. This is reported honestly; it does not affect the certified primitive, which is the contribution.
+- The attacker is a defense-aware random search with up to eight times the base budget.
+- On the certified families, every detector stays within 0.01 of its clean recall.
+- Outside the class, the paper reports the worst case the search found, which includes composed attacks.
 
-## Reproduce
+## Learned head
 
-- Certificate (CPU): `python code/certify.py`; `pytest tests/`.
-- Full tables and figures (GPU): `notebooks/CANOPI_Manuscript_Results.ipynb`.
+- A learned cross-lingual invariance head adds no reliable gain over a multilingual encoder. It is reported as a negative result and is not part of the certified primitive.
