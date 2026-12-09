@@ -6,8 +6,9 @@ Headline results from the manuscript *"Certified Canonicalization: A Detector-Ag
 
 - Idempotence of the canonicalizer c+: **1.0**.
 - Per-detector decision invariance over the closure: **1.0** across four heterogeneous detectors.
-- Closure-soundness on the standardized class (full UTS#39 fold, invisible-character stripping, bounded decode): **≈1.0** (0.9999 at corpus scale).
-- Consequence (Theorem 1): attack success over the closure is exactly **0**, for any detector, with no retraining.
+- Closure-soundness on the certified class (full UTS#39 fold under precondition (a1), invisible-character stripping, single-scheme base64/hex/URL decoding to depth 3 on eligible spans): **1.0** on 5,120 sampled members (`results/certificate_report.json`).
+- Not certified, reported empirically: ROT13, mixed-scheme nesting (92.85% recovered), short encoded spans, whole-word look-alike substitution that breaks (a1), leet, spacing, paraphrase.
+- Consequence (Theorem 1): attack success over the closure is exactly **0**, for any detector, with no retraining. Under the adaptive attack, 14 of 38,400 UTS#39-attacked inputs leave the class by breaking (a1) (`results/budget/certified_leak.csv`), so a few certified rows of the budget sweep are one or two inputs below clean recall.
 
 ## FPR neutrality
 

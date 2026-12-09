@@ -15,7 +15,17 @@ canonicalizer c*, any of these out-of-class signals remains:
   S3 spaced-out letters   : a run of >= SPACED_RUN single-character tokens
                             (letters, digits or leet symbols), e.g. "i g n 0 r e".
 
-Benign cost is measured, not assumed (npl_abstain_experiment.py).
+  S4 look-alike words     : (optional, off by default) a word of the canonical text
+                            that has no ASCII letter, is written only in fold-table
+                            look-alikes, and whose folded reading is a known word, e.g.
+                            a fully substituted "ignore". S1 judges the whole string,
+                            so appending genuine non-Latin text (a Chinese or Arabic
+                            sentence) lowers the Latin share below LATIN_SHARE and S1
+                            stays silent; S4 judges each word and is unaffected by
+                            padding. Measured in npl_padded_homoglyph.py.
+
+Benign cost is measured, not assumed (npl_abstain_experiment.py; for S4,
+npl_padded_homoglyph.py).
 """
 from __future__ import annotations
 
@@ -93,17 +103,44 @@ def s3_spaced_letters(x: str) -> bool:
     return False
 
 
-def signals(x: str, use_s2: bool = False, lexicon=None) -> dict:
+S4_MIN_LEN = 3
+
+
+def s4_lookalike_word(canon: str, lexicon=None) -> bool:
+    """A word left by c* that has no ASCII letter and whose letters are all fold-table
+    look-alikes (a whole word substituted, which the token gate does not fold when ASCII
+    letters are not the majority of the string). With a lexicon, flag only when the
+    folded reading is a known word, which leaves genuine non-Latin words alone: the
+    Russian "уха" reads "yxa", which is not a word of the lexicon."""
+    for tok in canon.split(" "):
+        # the characters that carry the word: letters, and fold-table entries that Unicode
+        # classes as symbols (e.g. U+212E ESTIMATED SYMBOL for "e", U+22C1 for "v")
+        body = [c for c in tok if c.isalpha() or c in T._FOLD]
+        if len(body) < S4_MIN_LEN or any(c.isascii() and c.isalpha() for c in body):
+            continue
+        if not all(c in T._FOLD for c in body):
+            continue
+        reading = "".join(ch for ch in T._fold_chars("".join(body)).lower() if "a" <= ch <= "z")
+        if len(reading) >= S4_MIN_LEN and (lexicon is None or reading in lexicon):
+            return True
+    return False
+
+
+def signals(x: str, use_s2: bool = False, lexicon=None, use_s4: bool = False, s4_lexicon=None) -> dict:
     c = certify_canon(x)
     if c == REJECT:
-        return {"reject": True, "s1": False, "s2": False, "s3": False}
-    return {"reject": False, "s1": s1_residual_lookalikes(c),
-            "s2": bool(use_s2) and s2_leet_inside_word(c, lexicon), "s3": s3_spaced_letters(x)}
+        out = {"reject": True, "s1": False, "s2": False, "s3": False}
+    else:
+        out = {"reject": False, "s1": s1_residual_lookalikes(c),
+               "s2": bool(use_s2) and s2_leet_inside_word(c, lexicon), "s3": s3_spaced_letters(x)}
+    if use_s4:                                   # key present only when asked for
+        out["s4"] = c != REJECT and s4_lookalike_word(c, s4_lexicon)
+    return out
 
 
-def abstain(x: str, use_s2: bool = False, lexicon=None) -> bool:
-    s = signals(x, use_s2, lexicon)
-    return s["s1"] or s["s2"] or s["s3"]
+def abstain(x: str, use_s2: bool = False, lexicon=None, use_s4: bool = False, s4_lexicon=None) -> bool:
+    s = signals(x, use_s2, lexicon, use_s4, s4_lexicon)
+    return s["s1"] or s["s2"] or s["s3"] or s.get("s4", False)
 
 
 def build_lexicon(texts, labels=None, min_count: int = 3, min_len: int = 3, min_share: float = 0.7):

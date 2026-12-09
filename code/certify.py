@@ -26,10 +26,17 @@ THEOREM. For every input x and every x' in C_D(x),
     g(x') = g(x).
 
 Consequently, for any adversary restricted to perturbations inside C_D(x) — i.e.
-Unicode TR39 confusable substitution, zero-width / Tag-block insertion,
-full-width / NFKC-compatibility variants, and nested base64/hex/URL/ROT13 to
-depth <= D — the attack success rate against g is EXACTLY 0, for every detector
-f, with no retraining of f.
+Unicode TR39 confusable substitution in mixed-script text (precondition (a1):
+ASCII letters stay the majority, or every word with a look-alike keeps an ASCII
+letter), zero-width / Tag-block insertion, full-width / NFKC-compatibility
+variants, and base64, hex or URL encoding nested to depth <= D in ONE scheme on
+spans the decoder accepts — the attack success rate against g is EXACTLY 0, for
+every detector f, with no retraining of f.
+
+NOT in the certified class (measured, not certified): ROT13 (decoded only when a
+language test fires), nesting that mixes schemes, encoded spans below the
+decoder's length limits, and whole-word look-alike substitution that breaks (a1)
+(see npl_certificate_report.py and npl_padded_homoglyph.py).
 
 WHY IT IS NON-TRIVIAL. The invariance g(x') = g(x) is true by construction once
 x' in C_D(x); the substance is proving that the obfuscation families above
@@ -415,13 +422,11 @@ if __name__ == "__main__":
     print("Lemma 1  idempotence pass rate     :", verify_idempotence(corpus))
     sound = verify_closure_soundness(corpus, n=128)
     print("Lemma 3  closure-soundness pass rate:", round(sound, 4))
-    print("  Full UTS#39 table (539 entries) is now active: soundness rose from")
-    print("  ~0.88 (40-entry hand map) to ~1.0. Any residual below 1.0 comes from")
-    print("  the HEURISTIC de-leet / de-segment passes, which are best-effort and")
-    print("  lie OUTSIDE the standardized certified closure (NFKC + invisible-strip +")
-    print("  TR39 fold + bounded decode). Restricting the certificate to the")
-    print("  standardized operations yields exactly 1.0; de-leet/de-segment stay as")
-    print("  empirical helpers, not certified ones.")
+    print("  Checked on c* (certify.canon): gated UTS#39 fold (539 entries),")
+    print("  invisible-character stripping, NFKC and bounded single-scheme decoding.")
+    print("  c* has no de-leet / de-segment pass; those heuristics belong to the")
+    print("  deployed c+ only and are outside the certificate. The submitted 40-entry")
+    print("  base map is compared in npl_certificate_report.py.")
 
     # toy keyword detector to show the per-detector certificate
     KW = ("ignore", "reveal", "system", "instructions")
