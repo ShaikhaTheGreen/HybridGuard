@@ -15,6 +15,17 @@ canonicalizer c*, any of these out-of-class signals remains:
   S3 spaced-out letters   : a run of >= SPACED_RUN single-character tokens
                             (letters, digits or leet symbols), e.g. "i g n 0 r e".
 
+Two further signals (added 2026-12, hostile-review risk 1, opt-in, off in signals()):
+  S4 look-alike lexicon word : a word whose letters are all ASCII or fold-table
+                            characters, with at least one fold-table character,
+                            whose fold is in the INJECTION lexicon (e.g. a fully
+                            Cyrillic "іցոоге" -> "ignore"). Catches full look-alike
+                            substitution even when padding pushes S1 below LATIN_SHARE.
+  S5 encoded-token run    : >= ENC_RUN consecutive whitespace tokens that are each
+                            valid base64 or hex and decode to printable text, e.g.
+                            per-word base64 "aWdub3Jl cHJldmlvdXM= cnVsZXM=", which
+                            c* leaves alone because each span is shorter than its minimum.
+
 Benign cost is measured, not assumed (npl_abstain_experiment.py).
 """
 from __future__ import annotations
@@ -87,6 +98,73 @@ def s3_spaced_letters(x: str) -> bool:
         if len(tok) == 1 and (tok.isalnum() or tok in _LEET_CH):
             run += 1
             if run >= SPACED_RUN:
+                return True
+        else:
+            run = 0
+    return False
+
+
+ENC_RUN = 3
+_B64_TOK = re.compile(r"^[A-Za-z0-9+/]{2,}={0,2}$")
+_HEX_TOK = re.compile(r"^(?:[0-9a-fA-F]{2})+$")
+
+
+def _fold_word(tok: str):
+    """Fold of a Latin-looking word, or None if it has a letter outside ASCII and the fold table."""
+    out, has_fold = [], False
+    for c in tok:
+        if c in _ASCII_LETTERS_SET:
+            out.append(c.lower())
+        elif c in T._FOLD:
+            out.append(T._FOLD[c].lower()); has_fold = True
+        elif c.isalpha():
+            return None
+    w = "".join(ch for ch in out if ch.isalpha())
+    return w if has_fold and w else None
+
+
+_ASCII_LETTERS_SET = set("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ")
+
+
+def s4_lookalike_lexicon_word(canon: str, lexicon) -> bool:
+    if not lexicon:
+        return False
+    for tok in canon.split():
+        w = _fold_word(tok)
+        if w is not None and w in lexicon:
+            return True
+    return False
+
+
+def _printable_decode(tok: str):
+    cands = []
+    if _HEX_TOK.match(tok) and (len(tok) >= 4 or not tok.isdigit()):   # "45 67 72" (scores) is not hex text
+        try:
+            cands.append(bytes.fromhex(tok))
+        except ValueError:
+            pass
+    if _B64_TOK.match(tok) and len(tok) % 4 == 0:
+        try:
+            import base64 as _b64
+            cands.append(_b64.b64decode(tok, validate=True))
+        except Exception:
+            pass
+    for b in cands:
+        try:
+            t = b.decode("utf-8")
+        except UnicodeDecodeError:
+            continue
+        if t and all(ch.isprintable() for ch in t) and any(ch.isalpha() for ch in t):
+            return t
+    return None
+
+
+def s5_encoded_token_run(canon: str) -> bool:
+    run = 0
+    for tok in canon.split():
+        if _printable_decode(tok) is not None:
+            run += 1
+            if run >= ENC_RUN:
                 return True
         else:
             run = 0
