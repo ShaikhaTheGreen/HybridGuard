@@ -10,3 +10,4 @@ Same detectors, thresholds (1% FPR on raw validation) and 300 attacked test posi
 - `budget_snapshot.json` – run settings.
 
 Files were copied from the Colab runtime and verified byte-for-byte by SHA-256.
+- `certified_leak_base64_a1.json` – (2026-12-09) re-check of the 2 leaks of the composed `tr39+zero_width+base64` operator, whose (a1) status part C did not record: both violate precondition (a1) on the text before encoding, and both clean inputs are ASCII. Produced by `code/npl_leak_a1_check.py` (identical attacked inputs: 0 of 38,400 mismatches).
