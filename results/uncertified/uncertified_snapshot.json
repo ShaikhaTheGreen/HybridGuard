@@ -1,0 +1,40 @@
+{
+  "thresholds": {
+    "B1 TF-IDF+SVM": -0.45766591549639996,
+    "B2 DeBERTa-v3": 0.0012892078375443816,
+    "B3 InjecGuard": 0.9922811388969421
+  },
+  "n_positives": 300,
+  "sigmas": [
+    0.3,
+    0.5,
+    0.7,
+    0.9
+  ],
+  "checkpoints_restarts": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "lexicon_size": 825,
+  "pad_letters": "вджзийклмнптфцчшщъыьэюя",
+  "params": {
+    "LATIN_SHARE": 0.9,
+    "SPACED_RUN": 5,
+    "ENC_RUN": 3
+  },
+  "benign_sizes": {
+    "xtram1_test_neg": 1402,
+    "notinject": 339,
+    "deepset_benign": 399,
+    "multilingual": 540,
+    "mixed_script": 40,
+    "encoded": 29,
+    "arabizi": 40,
+    "alnum": 26,
+    "ALL_2749": 2749
+  },
+  "protocol": "tau frozen at 1% FPR on raw validation; blocked counts as caught; attacker knows c+ and the blocking rule; seeds as in the budget sweep (operator name, restart, sigma).",
+  "run": "Colab T4 GPU, notebooks/CANOPI_Revision_Uncertified.ipynb at commit 62bfb9a; uncertified_attack.csv SHA-256 42cbb23d... and uncertified_benign.csv 9f173e52... as printed by the notebook. A CPU run (container) gave identical numbers for restarts 1-4 (cpu_check_R4/)."
+}
