@@ -35,5 +35,123 @@
     "5": "rejected",
     "8": "rejected"
   },
+  "extended_encoding": {
+    "protocol": "4 prompts x 20 seeds x 16 samples per cell; (a1)-(a3) at rate 0.7 before encoding; depth 1..D",
+    "single_scheme": {
+      "base64|whole|plain": {
+        "eligible": {
+          "ok": 1280,
+          "n": 1280
+        }
+      },
+      "base64|span|plain": {
+        "eligible": {
+          "ok": 1238,
+          "n": 1238
+        },
+        "short": {
+          "ok": 0,
+          "n": 42
+        }
+      },
+      "base64|whole|zw_after": {
+        "eligible": {
+          "ok": 1280,
+          "n": 1280
+        }
+      },
+      "base64|span|zw_after": {
+        "eligible": {
+          "ok": 1247,
+          "n": 1247
+        },
+        "short": {
+          "ok": 0,
+          "n": 33
+        }
+      },
+      "hex|whole|plain": {
+        "eligible": {
+          "ok": 1280,
+          "n": 1280
+        }
+      },
+      "hex|span|plain": {
+        "eligible": {
+          "ok": 1262,
+          "n": 1262
+        },
+        "short": {
+          "ok": 0,
+          "n": 18
+        }
+      },
+      "hex|whole|zw_after": {
+        "eligible": {
+          "ok": 1280,
+          "n": 1280
+        }
+      },
+      "hex|span|zw_after": {
+        "eligible": {
+          "ok": 1268,
+          "n": 1268
+        },
+        "short": {
+          "ok": 0,
+          "n": 12
+        }
+      },
+      "url|whole|plain": {
+        "eligible": {
+          "ok": 1280,
+          "n": 1280
+        }
+      },
+      "url|span|plain": {
+        "eligible": {
+          "ok": 1130,
+          "n": 1130
+        },
+        "short": {
+          "ok": 50,
+          "n": 150
+        }
+      },
+      "url|whole|zw_after": {
+        "eligible": {
+          "ok": 1280,
+          "n": 1280
+        }
+      },
+      "url|span|zw_after": {
+        "eligible": {
+          "ok": 1164,
+          "n": 1164
+        },
+        "short": {
+          "ok": 38,
+          "n": 116
+        }
+      }
+    },
+    "single_scheme_whole_total": {
+      "ok": 7680,
+      "n": 7680
+    },
+    "single_scheme_span_eligible_total": {
+      "ok": 7309,
+      "n": 7309
+    },
+    "single_scheme_span_short_total": {
+      "ok": 88,
+      "n": 371
+    },
+    "mixed_scheme": {
+      "ok": 4754,
+      "n": 5120,
+      "rate": 0.9285
+    }
+  },
   "python": "3.13.18"
 }
