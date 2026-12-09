@@ -2,7 +2,7 @@
 certify.py: the certified canonicalizer c* and the checks behind its certificate.
 
 This module implements c* (Figure 2 of the manuscript) and the executable checks for
-Lemma 1 (idempotence), Lemma 2 (closure soundness), and Theorem 1 (decision invariance).
+Lemma 1 (idempotence), Theorem 1 (closure soundness), and Proposition 1 (decision invariance).
 
 THEOREM 1 (decision invariance, conditional). Define the canonical closure
     C_D(x) = { x' : c*(x') = c*(x) }.
@@ -336,7 +336,7 @@ def verify_idempotence(corpus: Iterable[str]) -> float:
 
 
 def verify_closure_soundness(corpus: Iterable[str], n: int = 64, p: float = 0.7, seed: int = 0) -> float:
-    """Lemma 2 (soundness). For each x, sample C_D(x) and check c(x') = c(x).
+    """Theorem 1 (soundness). For each x, sample C_D(x) and check c(x') = c(x).
     Returns the global pass rate; the certificate requires 1.0 on the modeled
     closure. A value < 1.0 localizes an operator the canonicalizer fails to fold
     (i.e., an out-of-closure case that Path B hardening must absorb)."""
@@ -395,7 +395,7 @@ if __name__ == "__main__":
 
     print("Lemma 1  idempotence pass rate     :", verify_idempotence(corpus))
     sound = verify_closure_soundness(corpus, n=128)
-    print("Lemma 2  closure-soundness pass rate:", round(sound, 4))
+    print("Theorem 1  closure-soundness pass rate:", round(sound, 4))
     print("  The heuristic de-leet / de-segment passes of c+ lie outside c* and outside")
     print("  the certificate. See code/npl_certificate_report.py for the full report.")
 

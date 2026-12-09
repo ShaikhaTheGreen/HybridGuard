@@ -2,7 +2,7 @@
 npl_uncertified_ops.py -- attacks outside the certified class that the budget search
 never tried (hostile second-round review, risk 1), and two extra blocking signals.
 
-New operators (all UNCERTIFIED, outside Lemma 2):
+New operators (all UNCERTIFIED, outside Theorem 1):
   tr39_full      whole-word UTS#39 look-alike substitution: with probability sigma a
                  word has every letter swapped (Cyrillic/Greek look-alikes first, case
                  swapped for k, m, t, I), with NO kept ASCII anchor (homoglyph_tr39

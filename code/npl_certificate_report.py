@@ -15,12 +15,13 @@ Checks on the certified canonicalizer c* (certify.canon):
     characters inserted into the encoded text; spans are split by the decoder's
     eligibility rule (base64/hex >= 12 characters before '=' padding, URL >= 3
     %XX escapes at every layer). Layers that MIX schemes are reported separately:
-    they are outside Lemma 2 and are not all recovered.
+    they are outside Theorem 1. Every failure has a layer below the minimum
+    length (code/npl_tightness.py splits the sample by eligibility).
   * non-Latin context check (readiness review, 2026-12-09): x is a sentence in
     another script followed by an English payload, the payload is perturbed by
     (a1)-(a3) (keeping precondition (a1)) and then encoded as a span. Contexts with
     no fold-table character (Arabic, Chinese, Japanese, Hindi, Thai) meet the
-    hypothesis of Lemma 2. Contexts in Cyrillic or Greek do not, and are reported
+    hypothesis of Theorem 1. Contexts in Cyrillic or Greek do not, and are reported
     to show why the hypothesis is needed (the encoded span can open the gate).
 
 Protocol: 4 seed prompts x 20 seeds x 64 samples = 5,120 closure members.
@@ -183,7 +184,7 @@ def _precondition_a1(ctx, body):
 
 
 def fold_free_context(n_per_seed=16):
-    """Lemma 2 with a non-Latin context: x = context + ' ' + payload, payload encoded."""
+    """Theorem 1 with a non-Latin context: x = context + ' ' + payload, payload encoded."""
     import tr39_fold as T
     out = {}
     for group, ctxs in CONTEXTS.items():
