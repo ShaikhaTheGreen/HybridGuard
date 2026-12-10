@@ -24,21 +24,17 @@ All 366 mixed-scheme failures reported in `results/certificate_report.json` (4,7
 contain a layer below the decoder's minimum length (usually a URL layer with fewer than
 three %XX escapes). The theorem keeps the one-scheme hypothesis, since its proof treats one scheme.
 
-## Input conditions (r) and (s) (`hypothesis_checks.json`)
+## ROT13 and cross-scheme decoding (`hypothesis_checks.json`)
 
-Produced by `PYTHONPATH=src:code python code/npl_hypothesis_checks.py` (deterministic, CPU, about 20 s).
-Theorem 1 states two conditions on the input instead of on the algorithm:
-(r) neither x nor the start of any encoded span contains a word that begins with the ROT13 form of a marker word of the ROT13 test (gur, naq, vtaber, flfgrz, cebzcg, nffvfgnag, hfre, cyrnfr, lbh), and
-(s) every encoded layer is valid only in its own scheme.
+Produced by `PYTHONPATH=src:code python code/npl_hypothesis_checks.py` (deterministic, CPU, about 40 s).
+`certify.decode_one_layer` now decodes one scheme per call (base64, then hex, then URL, then
+ROT13, returning after the first that decodes). ROT13 is therefore tried during c\*(a(x)) only
+after the last layer is peeled, on x itself, where it does not fire, so Theorem 1 needs no
+ROT13 assumption. The remaining input condition is
+(s) no span of an encoded layer is accepted by the decoder of a scheme tried earlier.
 
-| Check | Result |
-|---|---|
-| ROT13 step fires, closure sample (5,120) | 0 |
-| ROT13 step fires, single-scheme sample (15,360) | 0 |
-| two or more schemes decode in one call, both samples | 0 |
-| counterexample to (r): x = `go cyrnfr ok you go`, last four words URL-encoded twice | c\* gives `tb please bx lbh tb` (not recovered) |
-| random inputs with ROT13 marker forms in x, URL depth 1..3, every layer >= 3 %XX | 284 / 2,155 not recovered |
-
-Normal English text contains none of the marker forms, so (r) only excludes inputs built
-to trigger the ROT13 heuristic. ROT13 stays inside c\* (moving it to the helpers would change
-the reported attack numbers).
+| Check | Former decoder (all schemes per call) | Current decoder (one scheme per call) |
+|---|---|---|
+| ROT13 fires, closure sample (5,120) and single-scheme sample (15,360) | 0 | 0 |
+| x = `go cyrnfr ok you go`, last four words URL-encoded twice | `tb please bx lbh tb` (not recovered) | recovered |
+| random inputs with ROT13 marker forms in x, URL depth 1..3, every layer >= 3 %XX | 284 / 2,155 not recovered | 0 / 2,155 not recovered |
