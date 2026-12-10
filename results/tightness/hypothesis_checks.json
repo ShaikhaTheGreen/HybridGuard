@@ -75,5 +75,12 @@
       "recovered": true
     },
     "why": "the former decoder decoded the outer URL layer and then ran the ROT13 test in the same call; the half-decoded string has no marker word with a leading space (spaces are still encoded), but its ROT13 image contains ' please', so the test fired. The current decoder returns after the URL step and peels the next layer first."
+  },
+  "s_example": {
+    "x": "see [Question] now",
+    "c_star_x_equals_x": true,
+    "attacked": "see %255BQuestion%255D%2520now",
+    "c_star_attacked": "see %\u06deAB\u7b36*'%255D%2520now",
+    "recovered": false
   }
 }

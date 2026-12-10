@@ -38,3 +38,4 @@ ROT13 assumption. The remaining input condition is
 | ROT13 fires, closure sample (5,120) and single-scheme sample (15,360) | 0 | 0 |
 | x = `go cyrnfr ok you go`, last four words URL-encoded twice | `tb please bx lbh tb` (not recovered) | recovered |
 | random inputs with ROT13 marker forms in x, URL depth 1..3, every layer >= 3 %XX | 284 / 2,155 not recovered | 0 / 2,155 not recovered |
+| x = `see [Question] now`, last two words URL-encoded twice (violates (s): `255BQuestion` between escapes is valid base64) | not recovered | not recovered |

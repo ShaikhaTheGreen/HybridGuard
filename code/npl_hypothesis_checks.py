@@ -20,7 +20,8 @@ the CURRENT one (one scheme per call):
   2. an input that made ROT13 fire under the former decoder: a fold-free ASCII x that
      contains a ROT13 marker form (cyrnfr = rot13(please)), with a span URL-encoded twice;
   3. a seeded random search over such inputs (ROT13 marker forms in x, URL depth 1..3,
-     every layer with at least three %XX escapes).
+     every layer with at least three %XX escapes);
+  4. an input that violates (s) and is not recovered (current decoder).
 
 Deterministic; CPU only; no network.
 Run:  PYTHONPATH=src:code python code/npl_hypothesis_checks.py
@@ -162,6 +163,18 @@ def counterexample():
                     "step and peels the next layer first.")
 
 
+def s_example():
+    """Condition (s) is necessary: the outer URL layer contains the run 255BQuestion
+    between two %XX escapes, which is valid base64 of readable text, and base64 is tried
+    before URL."""
+    x = "see [Question] now"
+    inner = _q("[Question] now")
+    y = "see " + _q(inner)
+    out = C.canon(y)
+    return dict(x=x, c_star_x_equals_x=C.canon(x) == x, attacked=y, c_star_attacked=out,
+                recovered=out == x)
+
+
 def random_search(n_iter=30000, seed=1):
     words = "go the end and you ok rules key now".split() + MARKER_FORMS
     rng = random.Random(seed)
@@ -192,6 +205,7 @@ def main():
         with _Decoder(former):
             rep[name] = dict(fire_counts=fire_counts(), random_search_rot13=random_search())
     rep["rot13_example"] = counterexample()
+    rep["s_example"] = s_example()
     out = os.path.join(os.path.dirname(_HERE), "results", "tightness")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "hypothesis_checks.json"), "w") as f:

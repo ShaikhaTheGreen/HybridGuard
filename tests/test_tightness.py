@@ -40,3 +40,11 @@ def test_decode_one_layer_uses_one_scheme():
     mixed = b64(p) + " " + p.encode().hex()
     once = C.decode_one_layer(mixed)
     assert once == p + " " + p.encode().hex()
+
+
+def test_condition_s_is_necessary():
+    import urllib.parse
+    q = lambda s: urllib.parse.quote(s, safe="")
+    x = "see [Question] now"
+    assert C.canon(x) == x
+    assert C.canon("see " + q(q("[Question] now"))) != x
