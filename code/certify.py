@@ -21,7 +21,15 @@ LEMMA 2 (closure soundness). The attack class A is specified independently of c*
        minimum length (base64/hex >= 12 chars before '=' padding, URL >= 3 %XX).
 If x is in normal form (c*(x) = x), x contains no character of the fold table
 (e.g. x is ASCII), (a4) is applied after (a1), and the (a4) operations place at most
-D layers in one scheme over any character, then c*(a(x)) = c*(x).
+D layers in one scheme over any character, and two input conditions hold,
+  (r) neither x nor the start of any encoded span contains a word beginning with the
+      ROT13 form of a marker word of the ROT13 test (gur, naq, vtaber, flfgrz, cebzcg,
+      nffvfgnag, hfre, cyrnfr, lbh), and
+  (s) every encoded layer is valid only in its own scheme,
+then c*(a(x)) = c*(x). Under (r) the ROT13 step of decode_one_layer never fires on the
+intermediate strings, and under (s) no other scheme's decoder does
+(see npl_hypothesis_checks.py: 0 fires on the certificate samples, and a counterexample
+for (r)).
 The "no fold-table character" hypothesis is needed: in a mostly Cyrillic x with an
 English span, base64-encoding that span gives ASCII the majority, so the gate folds
 Cyrillic letters of x (see npl_certificate_report.fold_free_context).
