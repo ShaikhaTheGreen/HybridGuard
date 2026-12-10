@@ -15,3 +15,7 @@ Produced by `PYTHONPATH=src:code python code/npl_certificate_all_positives.py` (
 
 All 604 positives meet the clean-text hypotheses (normal form is not the reject symbol, no fold-table character).
 Every failure of the former decoder is a hex-looking run inside a base64 layer of full-width text that the hex step decoded in the same call.
+
+`decoder_equivalence.json` is produced by `PYTHONPATH=src:code python code/npl_decoder_equivalence.py` (CPU, about 25 min).
+It compares c+ under the former and the current decoder on every candidate of the attack harnesses (every operator, r = 0..31, sigma in 0.3, 0.5, 0.7, 0.9, first 300 xTRam1 test positives) and on the 2,749 benign inputs plus 604 test positives.
+Result: 0 of 883,200 candidates and 0 of 3,353 inputs give a different output, so no detection number in the paper changes.
