@@ -1,0 +1,101 @@
+{
+  "protocol": "c+ under former vs current decoder; candidates: every operator, r = 0..31, sigma in (0.3, 0.5, 0.7, 0.9), seeds of npl_adaptive_budget._seed, first 300 xTRam1 test positives",
+  "by_operator": {
+    "b64_rot13": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "b64_word": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "base64": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "hex": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "hex_word": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "homoglyph_base": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "homoglyph_tr39": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "leet": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "leet+tr39": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "rot13": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "rot13+zero_width": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "smallcap+zero_width": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "smallcap_oom": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "spacing": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "spacing+leet": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "tag_smuggle": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "tr39+tag": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "tr39+zero_width": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "tr39+zero_width+base64": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "tr39_full": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "tr39_full_pad": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "url": {
+      "candidates": 38400,
+      "differ": 0
+    },
+    "zero_width": {
+      "candidates": 38400,
+      "differ": 0
+    }
+  },
+  "candidates_total": 883200,
+  "candidates_differ": 0,
+  "benign_and_positives": 3353,
+  "benign_and_positives_differ": 0
+}

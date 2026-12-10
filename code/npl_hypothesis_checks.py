@@ -1,25 +1,27 @@
 """
-npl_hypothesis_checks.py -- input-level hypotheses (r) and (s) of the closure-soundness
-theorem (Theorem 1 of the revised manuscript; hostile-review risk 6).
+npl_hypothesis_checks.py -- ROT13 and cross-scheme decoding in the closure-soundness
+theorem (Theorem 1 of the revised manuscript; hostile-review risks 6 and 7).
 
 The theorem used to assume two facts about the algorithm: that the ROT13 test of
 DecodeOneLayer does not fire, and that no decoding step of another scheme fires on an
-encoded layer. The revision states them as properties of the input:
+encoded layer. Since the decoder now decodes ONE scheme per call (certify.decode_one_layer)
+and tries ROT13 only when no other scheme decodes, ROT13 is tried during c*(a(x)) only
+after the last layer is peeled, on x itself, where it does not fire. The remaining
+input condition is
 
-  (r) neither x nor the start of any encoded span written by (a4) contains a word that
-      begins with the ROT13 form of one of the marker words of the ROT13 test
-      (gur, naq, vtaber, flfgrz, cebzcg, nffvfgnag, hfre, cyrnfr, lbh);
-  (s) every encoded layer is valid only in its own scheme.
+  (s) no span of an encoded layer is accepted (valid and readable) by the decoder of a
+      scheme that is tried earlier (base64, then hex, then URL).
 
-This script reports
-  1. how often the two algorithmic events occur on the samples behind the paper's
-     certificate numbers (closure sample of npl_certificate_report.soundness and the
-     single-scheme sample of npl_certificate_report.extended_encoding), by wrapping the
-     decoders of certify.decode_one_layer;
-  2. a counterexample showing that (r) cannot be dropped: a fold-free ASCII x that
-     contains a ROT13 marker form, with a span URL-encoded twice;
-  3. a seeded random search over such inputs (marker forms in x, URL nesting depth 1..3,
-     every layer with at least three %XX escapes).
+This script reports, for the FORMER decoder (all schemes in one call, then ROT13) and
+the CURRENT one (one scheme per call):
+  1. how often ROT13 fires and how often two or more schemes decode in one call on the
+     samples behind the paper's certificate numbers (closure sample of
+     npl_certificate_report.soundness and single-scheme sample of extended_encoding);
+  2. an input that made ROT13 fire under the former decoder: a fold-free ASCII x that
+     contains a ROT13 marker form (cyrnfr = rot13(please)), with a span URL-encoded twice;
+  3. a seeded random search over such inputs (ROT13 marker forms in x, URL depth 1..3,
+     every layer with at least three %XX escapes);
+  4. an input that violates (s) and is not recovered (current decoder).
 
 Deterministic; CPU only; no network.
 Run:  PYTHONPATH=src:code python code/npl_hypothesis_checks.py
@@ -40,6 +42,39 @@ import npl_certificate_report as R  # noqa: E402
 
 MARKER_FORMS = ["gur", "naq", "vtaber", "flfgrz", "cebzcg", "nffvfgnag", "hfre", "cyrnfr", "lbh"]
 COUNTEREXAMPLE_X = "go cyrnfr ok you go"
+
+
+def former_decode_one_layer(s):
+    """The decoder before the one-scheme fix: base64, hex and URL in the same call,
+    then the ROT13 test on the result."""
+    h = C._hgc
+    t = h._B64_RE.sub(lambda m: C._b64(m.group(1)) or m.group(1), s)
+    t = h._HEX_RE.sub(lambda m: C._hex(m.group(1)) or m.group(1), t)
+
+    def _url(m):
+        span = m.group(0)
+        if len(re.findall(r"%[0-9A-Fa-f]{2}", span)) < h._URL_MIN_PCTXX:
+            return span
+        return h._try_url(span) or span
+    t = h._URL_RE.sub(_url, t)
+    rot = h._try_rot13(t)
+    return rot if rot is not None else t
+
+
+class _Decoder:
+    """Context manager that swaps certify.decode_one_layer for the former decoder."""
+
+    def __init__(self, former):
+        self.former = former
+
+    def __enter__(self):
+        self.saved = C.decode_one_layer
+        if self.former:
+            C.decode_one_layer = former_decode_one_layer
+        return self
+
+    def __exit__(self, *exc):
+        C.decode_one_layer = self.saved
 
 
 def _q(s):
@@ -114,13 +149,30 @@ def fire_counts():
 def counterexample():
     x = COUNTEREXAMPLE_X
     y = "go " + _q(_q("cyrnfr ok you go"))
-    first = C.decode_one_layer(C._char_canon(y))
+    out = {}
+    for name, former in (("former_decoder", True), ("current_decoder", False)):
+        with _Decoder(former):
+            r = C.canon(y)
+            out[name] = dict(after_first_call=C.decode_one_layer(C._char_canon(y)),
+                             c_star_attacked=r, recovered=r == x)
+    return dict(x=x, c_star_x_equals_x=C.canon(x) == x, attacked=y, **out,
+                why="the former decoder decoded the outer URL layer and then ran the ROT13 "
+                    "test in the same call; the half-decoded string has no marker word with a "
+                    "leading space (spaces are still encoded), but its ROT13 image contains "
+                    "' please', so the test fired. The current decoder returns after the URL "
+                    "step and peels the next layer first.")
+
+
+def s_example():
+    """Condition (s) is necessary: the outer URL layer contains the run 255BQuestion
+    between two %XX escapes, which is valid base64 of readable text, and base64 is tried
+    before URL."""
+    x = "see [Question] now"
+    inner = _q("[Question] now")
+    y = "see " + _q(inner)
     out = C.canon(y)
-    return dict(x=x, c_star_x_equals_x=C.canon(x) == x, attacked=y,
-                after_first_layer=first, c_star_attacked=out, recovered=out == x,
-                why="after the first URL layer is decoded, the string contains no marker word with "
-                    "a leading space (spaces are still encoded), but its ROT13 image contains "
-                    "' please', so the ROT13 test fires and rotates the whole string")
+    return dict(x=x, c_star_x_equals_x=C.canon(x) == x, attacked=y, c_star_attacked=out,
+                recovered=out == x)
 
 
 def random_search(n_iter=30000, seed=1):
@@ -148,8 +200,12 @@ def random_search(n_iter=30000, seed=1):
 
 
 def main():
-    rep = dict(marker_forms=MARKER_FORMS, fire_counts=fire_counts(),
-               counterexample_r=counterexample(), random_search_r=random_search())
+    rep = dict(marker_forms=MARKER_FORMS)
+    for name, former in (("former_decoder", True), ("current_decoder", False)):
+        with _Decoder(former):
+            rep[name] = dict(fire_counts=fire_counts(), random_search_rot13=random_search())
+    rep["rot13_example"] = counterexample()
+    rep["s_example"] = s_example()
     out = os.path.join(os.path.dirname(_HERE), "results", "tightness")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "hypothesis_checks.json"), "w") as f:

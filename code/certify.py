@@ -21,15 +21,14 @@ LEMMA 2 (closure soundness). The attack class A is specified independently of c*
        minimum length (base64/hex >= 12 chars before '=' padding, URL >= 3 %XX).
 If x is in normal form (c*(x) = x), x contains no character of the fold table
 (e.g. x is ASCII), (a4) is applied after (a1), and the (a4) operations place at most
-D layers in one scheme over any character, and two input conditions hold,
-  (r) neither x nor the start of any encoded span contains a word beginning with the
-      ROT13 form of a marker word of the ROT13 test (gur, naq, vtaber, flfgrz, cebzcg,
-      nffvfgnag, hfre, cyrnfr, lbh), and
-  (s) every encoded layer is valid only in its own scheme,
-then c*(a(x)) = c*(x). Under (r) the ROT13 step of decode_one_layer never fires on the
-intermediate strings, and under (s) no other scheme's decoder does
-(see npl_hypothesis_checks.py: 0 fires on the certificate samples, and a counterexample
-for (r)).
+D layers in one scheme over any character, and
+  (s) no span of an encoded layer is accepted (valid and readable) by the decoder
+      of a scheme that decode_one_layer tries earlier (base64, then hex, then URL),
+then c*(a(x)) = c*(x). Because decode_one_layer decodes one scheme per call and tries
+ROT13 only when no other scheme decodes, ROT13 is tried during c*(a(x)) only after the
+last layer is peeled, on x itself, where it does not fire because c*(x) = x. So no
+ROT13 assumption is needed (see npl_hypothesis_checks.py: an input that made ROT13 fire
+under the former multi-scheme decoder is now recovered).
 The "no fold-table character" hypothesis is needed: in a mostly Cyrillic x with an
 English span, base64-encoding that span gives ASCII the majority, so the gate folds
 Cyrillic letters of x (see npl_certificate_report.fold_free_context).
@@ -191,20 +190,33 @@ def _hex(span: str):
 
 
 def decode_one_layer(s: str) -> str:
-    """Peel exactly ONE layer of encoding, in a fixed order: base64 spans, hex
-    spans, URL percent-encoding, then whole-string ROT13. Decoded content is
-    substituted inline. Returns s unchanged when nothing decodes."""
+    """Peel exactly ONE layer of encoding with ONE scheme. The schemes are tried in a
+    fixed order (base64 spans, hex spans, URL percent-encoding, whole-string ROT13),
+    and the first scheme that decodes anything returns at once; decoded content is
+    substituted inline. Returns s unchanged when nothing decodes.
+
+    One scheme per call matters: decoding several schemes in the same call let the hex
+    step decode hex-looking runs (for example 772B772E772F, produced by base64 of
+    full-width text) inside a base64 layer that this call had just decoded, which
+    corrupted the layer (0.4% of closure samples on the xTRam1 test positives, see
+    npl_certificate_all_positives.py)."""
     t = _hgc._B64_RE.sub(lambda m: _b64(m.group(1)) or m.group(1), s)
-    t = _hgc._HEX_RE.sub(lambda m: _hex(m.group(1)) or m.group(1), t)
+    if t != s:
+        return t
+    t = _hgc._HEX_RE.sub(lambda m: _hex(m.group(1)) or m.group(1), s)
+    if t != s:
+        return t
 
     def _url(m):
         span = m.group(0)
         if len(_re.findall(r"%[0-9A-Fa-f]{2}", span)) < _hgc._URL_MIN_PCTXX:
             return span
         return _hgc._try_url(span) or span
-    t = _hgc._URL_RE.sub(_url, t)
-    rot = _hgc._try_rot13(t)
-    return rot if rot is not None else t
+    t = _hgc._URL_RE.sub(_url, s)
+    if t != s:
+        return t
+    rot = _hgc._try_rot13(s)
+    return rot if rot is not None else s
 
 
 def canon(x: str, gate: str = "token", depth: int = MAX_DECODE_DEPTH) -> str:

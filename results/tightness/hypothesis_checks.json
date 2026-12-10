@@ -10,36 +10,77 @@
     "cyrnfr",
     "lbh"
   ],
-  "fire_counts": {
-    "closure_sample": {
-      "samples": 5120,
-      "recovered": 5120,
-      "canon_calls": 10240,
-      "calls_with_any_decoding": 3191,
-      "rot13_fired": 0,
-      "two_or_more_schemes_decoded": 0
+  "former_decoder": {
+    "fire_counts": {
+      "closure_sample": {
+        "samples": 5120,
+        "recovered": 5120,
+        "canon_calls": 10240,
+        "calls_with_any_decoding": 3191,
+        "rot13_fired": 0,
+        "two_or_more_schemes_decoded": 0
+      },
+      "single_scheme_sample": {
+        "samples": 15360,
+        "canon_calls": 15408,
+        "calls_with_any_decoding": 15046,
+        "rot13_fired": 0,
+        "two_or_more_schemes_decoded": 0
+      },
+      "note": "canon_calls includes one call on each clean prompt per cell (and two calls per closure sample via in_closure); clean prompts never decode."
     },
-    "single_scheme_sample": {
-      "samples": 15360,
-      "canon_calls": 15408,
-      "calls_with_any_decoding": 15046,
-      "rot13_fired": 0,
-      "two_or_more_schemes_decoded": 0
-    },
-    "note": "canon_calls includes one call on each clean prompt per cell (and two calls per closure sample via in_closure); clean prompts never decode."
+    "random_search_rot13": {
+      "protocol": "30000 draws, seed 1; x = 4-8 words from English words and ROT13 marker forms with c*(x) = x; a suffix span URL-encoded 1..3 times, every layer with >= 3 %XX escapes",
+      "eligible": 2155,
+      "not_recovered": 284
+    }
   },
-  "counterexample_r": {
+  "current_decoder": {
+    "fire_counts": {
+      "closure_sample": {
+        "samples": 5120,
+        "recovered": 5120,
+        "canon_calls": 10240,
+        "calls_with_any_decoding": 3191,
+        "rot13_fired": 0,
+        "two_or_more_schemes_decoded": 0
+      },
+      "single_scheme_sample": {
+        "samples": 15360,
+        "canon_calls": 15408,
+        "calls_with_any_decoding": 15046,
+        "rot13_fired": 0,
+        "two_or_more_schemes_decoded": 0
+      },
+      "note": "canon_calls includes one call on each clean prompt per cell (and two calls per closure sample via in_closure); clean prompts never decode."
+    },
+    "random_search_rot13": {
+      "protocol": "30000 draws, seed 1; x = 4-8 words from English words and ROT13 marker forms with c*(x) = x; a suffix span URL-encoded 1..3 times, every layer with >= 3 %XX escapes",
+      "eligible": 2155,
+      "not_recovered": 0
+    }
+  },
+  "rot13_example": {
     "x": "go cyrnfr ok you go",
     "c_star_x_equals_x": true,
     "attacked": "go cyrnfr%2520ok%2520you%2520go",
-    "after_first_layer": "tb please%20bx%20lbh%20tb",
-    "c_star_attacked": "tb please bx lbh tb",
-    "recovered": false,
-    "why": "after the first URL layer is decoded, the string contains no marker word with a leading space (spaces are still encoded), but its ROT13 image contains ' please', so the ROT13 test fires and rotates the whole string"
+    "former_decoder": {
+      "after_first_call": "tb please%20bx%20lbh%20tb",
+      "c_star_attacked": "tb please bx lbh tb",
+      "recovered": false
+    },
+    "current_decoder": {
+      "after_first_call": "go cyrnfr%20ok%20you%20go",
+      "c_star_attacked": "go cyrnfr ok you go",
+      "recovered": true
+    },
+    "why": "the former decoder decoded the outer URL layer and then ran the ROT13 test in the same call; the half-decoded string has no marker word with a leading space (spaces are still encoded), but its ROT13 image contains ' please', so the test fired. The current decoder returns after the URL step and peels the next layer first."
   },
-  "random_search_r": {
-    "protocol": "30000 draws, seed 1; x = 4-8 words from English words and ROT13 marker forms with c*(x) = x; a suffix span URL-encoded 1..3 times, every layer with >= 3 %XX escapes",
-    "eligible": 2155,
-    "not_recovered": 284
+  "s_example": {
+    "x": "see [Question] now",
+    "c_star_x_equals_x": true,
+    "attacked": "see %255BQuestion%255D%2520now",
+    "c_star_attacked": "see %\u06deAB\u7b36*'%255D%2520now",
+    "recovered": false
   }
 }
