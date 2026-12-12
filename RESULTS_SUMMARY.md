@@ -45,3 +45,4 @@ Headline results of the revised manuscript *"Certified Canonicalization: A Detec
 ## Learned head
 
 - A learned cross-lingual invariance head adds no reliable gain over a multilingual encoder. It is reported as a negative result and is not part of the certified primitive.
+- Appendix Tables A.6 and A.7: per-seed sources in results/in_domain and results/crosslingual, recomputed by code/npl_appendix_tables.py.

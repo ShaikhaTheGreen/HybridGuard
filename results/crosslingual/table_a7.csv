@@ -1,0 +1,17 @@
+model,lang,n_seeds,mean,ci_lo,ci_hi
+CANOPI (mono E),ar,5,0.0147,0.0,0.0369
+CANOPI (mono E),ar_roman,5,0.0933,0.0,0.2189
+CANOPI (mono E),en,5,0.9659,0.9619,0.9699
+CANOPI (mono E),es,5,0.22,0.1367,0.3033
+CANOPI (multi E),ar,5,0.7533,0.7314,0.7752
+CANOPI (multi E),ar_roman,5,0.2533,0.0941,0.4126
+CANOPI (multi E),en,5,0.9603,0.9554,0.9651
+CANOPI (multi E),es,5,0.82,0.7645,0.8755
+no-invariance (mono E),ar,5,0.0,0.0,0.0
+no-invariance (mono E),ar_roman,5,0.1467,0.0387,0.2546
+no-invariance (mono E),en,5,0.9672,0.9615,0.9729
+no-invariance (mono E),es,5,0.01,0.0,0.0378
+no-invariance (multi E),ar,5,0.7813,0.7386,0.8241
+no-invariance (multi E),ar_roman,5,0.04,0.0,0.0853
+no-invariance (multi E),en,5,0.9553,0.9493,0.9613
+no-invariance (multi E),es,5,0.92,0.8367,1.0
