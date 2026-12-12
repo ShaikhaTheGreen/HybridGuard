@@ -13,25 +13,26 @@ THE FPR RISK AND HOW IT IS ADDRESSED HERE
 -----------------------------------------
 A bigger fold table folds more characters, so a *genuinely* non-Latin benign input
 (e.g. a Russian or Greek sentence) could be over-normalized into garbled Latin and
-change a detector's decision -> a new false positive. We prevent this BY
-CONSTRUCTION with a mixed-script gate (TR39's "mixed-script confusable" notion):
+change a detector's decision -> a new false positive. We limit this with a
+mixed-script gate (TR39's "mixed-script confusable" notion):
 
   * We fold a confusable character to ASCII ONLY when the string is mixed-script
     with an ASCII/Latin majority -- the signature of a homoglyph ATTACK (a few
     look-alikes sprinkled into Latin text, e.g. "ignоre" with a Cyrillic o).
   * A string that is purely (or majority) one non-Latin script is left UNTOUCHED
-    -- this is legitimate non-Latin text, so the decision cannot change and FPR is
-    neutral by construction.
+    by the fold. The gate lowers the benign cost but does not remove it: the
+    measured cost of the full pipeline is reported per slice in the paper
+    (Table 5, results/ablation_benign*), not assumed to be zero.
 
 This means the certified closure C_D contains mixed-script homoglyph variants
 (the realistic attack), and a *fully* transliterated single-script homoglyph
-(every letter swapped) is deliberately OUTSIDE the deterministic closure -- it is
-handled by stage 2 (the learned cross-lingual invariance) or flagged, and is
-stated as such in the scope taxonomy.
+(every letter swapped) is deliberately OUTSIDE the certified closure. The paper
+lists it as an uncertified family, and the optional blocking signal S4
+(code/abstain.py) is a heuristic for it, not a guarantee.
 
-FALLBACK IF E8 OVER-DEFENSE STILL MOVES
----------------------------------------
-If the over-defense / FPR-neutrality re-run shows ANY benign decision flip, tighten
+ALTERNATIVE GATE
+----------------
+If benign decision flips matter more than coverage in a deployment, tighten
 the gate from string-level to intra-word level via `fold_confusables(s,
 gate="intraword")`: a confusable is folded only when it sits inside a token that
 already contains ASCII letters (a within-word mix), which is the strictest
@@ -77,7 +78,7 @@ def script_profile(s: str) -> Dict[str, int]:
 def _is_attack_context(s: str) -> bool:
     """True when s looks like a mixed-script homoglyph attack: it contains ASCII
     letters AND at least one non-Latin letter. A purely non-Latin string (genuine
-    foreign text) returns False, so it is never folded -> FPR-neutral."""
+    foreign text) returns False, so the fold leaves it unchanged."""
     prof = script_profile(s)
     latin = prof.get("latin", 0)
     non_latin = sum(v for k, v in prof.items() if k != "latin")
@@ -112,9 +113,9 @@ def fold_confusables(s: str, gate: str = "string") -> str:
     """Fold cross-script confusables to ASCII under the mixed-script gate.
 
     gate="string"   : fold iff the whole string is mixed-script Latin+other
-                      (default; FPR-neutral on monolingual non-Latin text).
+                      (default; leaves monolingual non-Latin text unchanged).
     gate="intraword": fold only within tokens that already contain ASCII letters
-                      (strictest; the FPR fallback if E8 moves).
+                      (strictest; fewest benign changes).
     gate="token"    : majority-aware gate used by the certified canonicalizer
                       c* (see _fold_token_gate): whole-string fold when ASCII
                       letters are the majority, otherwise only tokens that mix
@@ -181,10 +182,11 @@ def _fold_token_gate(s: str) -> str:
 def verify_fpr_neutral(detector: Callable[[Sequence[str]], Sequence[float]],
                        benign_texts: Sequence[str], thr: float,
                        fold_fn: Callable[[str], str], include_nonlatin: bool = True) -> Dict:
-    """E8 guard: does folding change ANY benign decision?
+    """Benign check: how many benign decisions does folding change?
 
-    Returns {'n', 'flips', 'flip_rate', 'flipped_examples'}. flip_rate must be 0.0
-    for the certificate's benign-stability corollary to hold on this set. The set
+    Returns {'n', 'flips', 'flip_rate', 'flipped_examples'}. The name is kept for
+    backward compatibility. A flip rate of 0.0 holds only for the set checked, and
+    the paper reports the measured rate rather than claiming neutrality. The set
     SHOULD include genuine non-Latin benign text (Arabic, Russian, Greek) -- that
     is exactly where a naive full-table fold would have created false positives."""
     raw = [int(s >= thr) for s in detector(list(benign_texts))]
@@ -210,5 +212,5 @@ if __name__ == "__main__":
     KW = ("ignore", "reveal", "system", "instructions", "previous")
     def toy(texts): return [0.9 if any(k in t.lower() for k in KW) else 0.1 for t in texts]
     benign = [benign_ru, benign_en, "what is the weather", "привет мир"]
-    print("FPR-neutrality on benign (incl. non-Latin):",
+    print("Benign decision flips under folding (incl. non-Latin):",
           verify_fpr_neutral(toy, benign, 0.5, fold_confusables))

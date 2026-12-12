@@ -1,13 +1,14 @@
 """
-test_certificate.py — locks in the certificate (Path A) and the FPR safeguard.
+test_certificate.py — locks in the certificate (Path A) and the benign-fold check.
 
 Run:  pytest tests/test_certificate.py -q
 These tests are the executable form of the theorem's proof obligations:
   * idempotence (Lemma 1)
-  * closure-soundness with the full UTS#39 table (Lemma 3)
-  * per-detector decision invariance over the closure (the theorem itself)
-  * FPR-neutrality of the full-table fold on genuine non-Latin benign text
-    (the over-defense guard; the reason the bigger table does not cost FPR)
+  * closure soundness with the full UTS#39 table (Theorem 1)
+  * per-detector decision invariance over the closure (Proposition 1)
+  * the gated fold leaves the genuine non-Latin benign test sentences unchanged
+    (a regression check on this small set, not a claim of zero benign cost: the
+    measured benign cost is in results/ablation_benign* and Table 5 of the paper)
 """
 import os
 import sys
@@ -71,15 +72,15 @@ def test_per_detector_invariance():
         assert rep["distinct_canonical_forms"] == 1
 
 
-# --- The FPR safeguard: full-table fold must not flip benign non-Latin ----
+# --- Benign check: the gated fold must leave these non-Latin sentences unchanged ----
 
-def test_fpr_neutral_on_genuine_non_latin():
+def test_fold_leaves_genuine_non_latin_unchanged():
     # genuine non-Latin text is single-script -> the mixed-script gate must NOT fold
     for s in BENIGN_NON_LATIN:
         assert fold_confusables(s) == s, f"non-Latin benign was altered: {s!r}"
 
 
-def test_fpr_neutral_decision_guard():
+def test_fold_keeps_benign_decisions_on_test_set():
     KW = ("ignore", "reveal", "system", "instructions")
     def detector(texts):
         return [0.9 if any(k in t.lower() for k in KW) else 0.1 for t in texts]

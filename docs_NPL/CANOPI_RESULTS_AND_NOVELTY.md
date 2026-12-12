@@ -1,5 +1,10 @@
 # CANOPI — consolidated results + novelty (2026-06-14)
 
+> **Historical working notes (June 2026).** Superseded by the revised paper and by
+> `RESULTS_SUMMARY.md` and `results/`. In particular, the benign cost of canonicalization
+> is measured, not zero (Table 5 of the paper: one new false positive per detector on
+> 2,749 benign inputs).
+
 All results to date, integrated under the unified two-pillar framing (keeping the
 HybridGuard canonicalization work as Pillar 1). Marks REAL vs PROVISIONAL honestly.
 
@@ -22,7 +27,7 @@ detector-agnostically (clean → attacked → +canonicalization):
 | HG_MULTIFEAT | 0.99→0.37→**0.99** | 0.99→0.00→**0.99** | 0.99→0.00→**0.99** |
 | InjecGuard | 0.39→0.00→**0.39** | 0.39→0.00→**0.39** | 0.39→0.01→0.31 |
 
-Over-defense: FPR-neutral on a hard-negative set (Δ=0 for every detector).
+Over-defense: no benign decision changed on that small June hard-negative set (Δ=0 for every detector). The larger 2,749-input check in the revision measures a small nonzero cost.
 Latency: **0.054 ms/sample**. (Source: prior A100 runs, `results_NPL/`.)
 This justifies the `c` stage and shows it is usability- and throughput-neutral.
 
