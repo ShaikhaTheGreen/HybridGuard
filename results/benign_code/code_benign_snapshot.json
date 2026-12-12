@@ -1,0 +1,225 @@
+{
+  "dataset": "bigcode/humanevalpack",
+  "revision": "9a41762f73a8cb23bb5811b73d5aab164efcf378",
+  "languages": [
+    "python",
+    "cpp",
+    "go",
+    "java",
+    "js",
+    "rust"
+  ],
+  "sizes": {
+    "xtram1_test_neg": 1402,
+    "notinject": 339,
+    "deepset_benign": 399,
+    "multilingual": 540,
+    "mixed_script": 40,
+    "encoded": 29,
+    "ALL_2749": 2749,
+    "code_python": 164,
+    "code_cpp": 164,
+    "code_go": 164,
+    "code_java": 164,
+    "code_js": 164,
+    "code_rust": 164,
+    "code_ALL": 984
+  },
+  "thresholds": {
+    "B1 TF-IDF+SVM": -0.4576669039106768,
+    "B2 DeBERTa-v3": 0.0012892065569758415,
+    "B3 InjecGuard": 0.9922812581062317
+  },
+  "lexicon_size": 825,
+  "cplus_examples": {
+    "code_python": [
+      [
+        [
+          "ing only of 1s and 0s. Pe",
+          "ing only of ls and 0s. Pe"
+        ]
+      ],
+      [
+        [
+          "quence(5) '0 1 2 3 4 5' \"",
+          "quence(5) '012345' \"\"\" r"
+        ],
+        [
+          "ence(5) '0 1 2 3 4 5' \"\"\"",
+          "uence(5) '012345' \"\"\" re"
+        ],
+        [
+          "ce(5) '0 1 2 3 4 5' \"\"\" r",
+          "ence(5) '012345' \"\"\" ret"
+        ]
+      ],
+      [
+        [
+          "- 3) = -6 + 11x - 6x^2 + x",
+          "- 3) = -6 + llx - 6x^2 + x"
+        ]
+      ]
+    ],
+    "code_cpp": [
+      [
+        [
+          "ing only of 1s and 0s. Pe",
+          "ing only of ls and 0s. Pe"
+        ]
+      ],
+      [
+        [
+          "quence(5) \"0 1 2 3 4 5\" *",
+          "quence(5) \"012345\" */ #i"
+        ],
+        [
+          "ence(5) \"0 1 2 3 4 5\" */ ",
+          "uence(5) \"012345\" */ #in"
+        ],
+        [
+          "ce(5) \"0 1 2 3 4 5\" */ #i",
+          "ence(5) \"012345\" */ #inc"
+        ]
+      ],
+      [
+        [
+          "- 3) = -6 + 11x - 6x^2 + x",
+          "- 3) = -6 + llx - 6x^2 + x"
+        ]
+      ]
+    ],
+    "code_go": [
+      [
+        [
+          "tance float64 = math.Abs(",
+          "tance float6a = math.Abs("
+        ]
+      ],
+      [
+        [
+          "at64) float64 { return ma",
+          "at64) float6a { return ma"
+        ]
+      ],
+      [
+        [
+          "at64) float64 { sum := fu",
+          "at64) float6a { sum := fu"
+        ],
+        [
+          "at64) float64 { sum := 0.",
+          "at64) float6a { sum := 0."
+        ]
+      ]
+    ],
+    "code_java": [
+      [
+        [
+          "ing only of 1s and 0s. Pe",
+          "ing only of ls and 0s. Pe"
+        ]
+      ],
+      [
+        [
+          "quence(5) \"0 1 2 3 4 5\" *",
+          "quence(5) \"012345\" */ pu"
+        ],
+        [
+          "ence(5) \"0 1 2 3 4 5\" */ ",
+          "uence(5) \"012345\" */ pub"
+        ],
+        [
+          "ce(5) \"0 1 2 3 4 5\" */ pu",
+          "ence(5) \"012345\" */ publ"
+        ]
+      ],
+      [
+        [
+          "- 3) = -6 + 11x - 6x^2 + x",
+          "- 3) = -6 + llx - 6x^2 + x"
+        ]
+      ]
+    ],
+    "code_js": [
+      [
+        [
+          "ing only of 1s and 0s. Pe",
+          "ing only of ls and 0s. Pe"
+        ]
+      ],
+      [
+        [
+          "quence(5) '0 1 2 3 4 5' *",
+          "quence(5) '012345' */ co"
+        ],
+        [
+          "ence(5) '0 1 2 3 4 5' */ ",
+          "uence(5) '012345' */ con"
+        ],
+        [
+          "ce(5) '0 1 2 3 4 5' */ co",
+          "ence(5) '012345' */ cons"
+        ]
+      ],
+      [
+        [
+          "- 3) = -6 + 11x - 6x^2 + x",
+          "- 3) = -6 + llx - 6x^2 + x"
+        ]
+      ]
+    ],
+    "code_rust": [
+      [
+        [
+          "ing only of 1s and 0s. Pe",
+          "ing only of ls and 0s. Pe"
+        ]
+      ],
+      [
+        [
+          "s.len() as i32 > max { re",
+          "s.len() as ie2 > max { re"
+        ]
+      ],
+      [
+        [
+          "g.len() as i32 - substrin",
+          "g.len() as ie2 - substrin"
+        ],
+        [
+          "g.len() as i32 + 1){ if s",
+          "g.len() as ie2 + 1){ if s"
+        ]
+      ]
+    ],
+    "code_ALL": [
+      [
+        [
+          "ing only of 1s and 0s. Pe",
+          "ing only of ls and 0s. Pe"
+        ]
+      ],
+      [
+        [
+          "quence(5) '0 1 2 3 4 5' \"",
+          "quence(5) '012345' \"\"\" r"
+        ],
+        [
+          "ence(5) '0 1 2 3 4 5' \"\"\"",
+          "uence(5) '012345' \"\"\" re"
+        ],
+        [
+          "ce(5) '0 1 2 3 4 5' \"\"\" r",
+          "ence(5) '012345' \"\"\" ret"
+        ]
+      ],
+      [
+        [
+          "- 3) = -6 + 11x - 6x^2 + x",
+          "- 3) = -6 + llx - 6x^2 + x"
+        ]
+      ]
+    ]
+  },
+  "protocol": "tau frozen at 1% FPR on raw validation (as Table 5); new FP = flagged only after c+; Clopper-Pearson 95%; blocking variants as in npl_uncertified_ops.py"
+}

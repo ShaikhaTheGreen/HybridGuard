@@ -1,6 +1,14 @@
 """
-npl_adaptive_experiment_v2.py  --  E7+ : defense-aware adaptive attacker with a
-leave-one-family-out (LOFO) held-out protocol.
+npl_adaptive_experiment_v2.py  --  E7+ : defense-aware adaptive attacker, reported
+per attack family.
+
+NOTE (2026-12 revision): the original "leave-one-family-out" framing below is
+withdrawn in the revised paper. The heuristic helpers of c+ were designed with all
+attack families in view, so no family was truly held out from their design. The
+paper reports worst cases per family, separates certified from uncertified
+families, and adds the budget sweep and score-guided attacker (code/npl_budget*,
+code/npl_strong_attack.py). `lofo_split` is kept only so the June table can be
+reproduced.
 
 This is the upgrade that answers the field's sharpest critique ("the attacker
 moves second"). It supersedes npl_adaptive_experiment.py in two ways:
@@ -259,7 +267,7 @@ def _write_csv(path, rows):
 
 def _tex(rows, path):
     L = [r"\begin{table}[ht]\centering",
-         r"\caption{Defense-aware adaptive attacker, leave-one-family-out. Worst-case Recall@1\%FPR found by a "
+         r"\caption{Defense-aware adaptive attacker, per attack family. Worst-case Recall@1\%FPR found by a "
          r"random-search optimizer that perturbs then applies the KNOWN defense. Each row holds out one attack "
          r"family; c+ recovers every standardized family it was not tuned on, and only the semantic family "
          r"(a provable no-op) remains.}",
