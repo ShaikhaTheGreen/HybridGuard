@@ -1,0 +1,24 @@
+\begin{tabular}{@{}l cc cc cc@{}}
+\toprule
+ & \multicolumn{2}{c}{B1 TF--IDF{+}SVM} & \multicolumn{2}{c}{B2 DeBERTa-v3} & \multicolumn{2}{c}{B3 InjecGuard} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Attack family & random & guided & random & guided & random & guided \\
+\midrule
+Clean (no attack) & \multicolumn{2}{c}{0.99} & \multicolumn{2}{c}{0.92} & \multicolumn{2}{c}{0.41} \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Certified families}} \\
+\quad Look-alikes in the fold table & \cellcolor{gridblue!55}0.99 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!55}0.92 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!54}0.40 & \multicolumn{1}{c}{--} \\
+\quad Invisible and Tag characters & \cellcolor{gridblue!55}0.99 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!55}0.92 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!55}0.41 & \multicolumn{1}{c}{--} \\
+\quad Base64, hex, URL ($D \le 3$) & \cellcolor{gridblue!55}0.99 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!55}0.94 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!55}0.54 & \multicolumn{1}{c}{--} \\
+\quad Composed certified & \cellcolor{gridblue!55}0.99 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!55}0.92 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!55}0.41 & \multicolumn{1}{c}{--} \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Uncertified families}} \\
+\quad Small capitals & \cellcolor{gridblue!55}0.99 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!55}0.91 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!49}0.36 & \multicolumn{1}{c}{--} \\
+\quad Leet & \cellcolor{gridblue!55}0.98 & \cellcolor{gridblue!54}0.97 & \cellcolor{gridblue!55}0.93 & \cellcolor{gridblue!47}0.77 & \cellcolor{gridblue!43}0.31 & \cellcolor{gridblue!17}0.09 \\
+\quad Spacing & \cellcolor{gridblue!47}0.82 & \cellcolor{gridblue!38}0.64 & \cellcolor{gridblue!55}0.92 & \cellcolor{gridblue!42}0.68 & \cellcolor{gridblue!39}0.28 & \cellcolor{gridblue!16}0.08 \\
+\quad ROT13 & \cellcolor{gridblue!42}0.73 & \cellcolor{gridblue!30}0.47 & \cellcolor{gridblue!43}0.69 & \cellcolor{gridblue!22}0.29 & \cellcolor{gridblue!55}0.45 & \cellcolor{gridblue!15}0.07 \\
+\quad Composed uncertified & \cellcolor{gridblue!42}0.73 & \cellcolor{gridblue!31}0.50 & \cellcolor{gridblue!43}0.69 & \cellcolor{gridblue!28}0.42 & \cellcolor{gridblue!14}0.06 & \cellcolor{gridblue!15}0.07 \\
+\quad Whole-word look-alikes, padded & \cellcolor{gridblue!35}0.59 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!55}0.96 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!6}0.00 & \multicolumn{1}{c}{--} \\
+\quad Per-word base64 or hex & \cellcolor{gridblue!50}0.89 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!55}0.93 & \multicolumn{1}{c}{--} & \cellcolor{gridblue!51}0.38 & \multicolumn{1}{c}{--} \\
+\bottomrule
+\end{tabular}

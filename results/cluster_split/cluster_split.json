@@ -1,0 +1,234 @@
+{
+  "n_prompts": 10034,
+  "positives": 3021,
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "protocol": "groups assigned whole to train/val/test 60/20/20 by size in random order; B1 = TF-IDF(1-2, min_df 2, sublinear) + LinearSVC(C=1); tau at 1% FPR on val",
+  "results": {
+    "random": {
+      "groups": 10034,
+      "largest_group": 1,
+      "prompts_in_multi_member_groups": 0,
+      "recall_mean": 0.9934,
+      "recall_sd": 0.0017,
+      "runs": [
+        {
+          "recall_at_1pct_fpr": 0.9933,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 599
+        },
+        {
+          "recall_at_1pct_fpr": 0.995,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 600
+        },
+        {
+          "recall_at_1pct_fpr": 0.9915,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 591
+        },
+        {
+          "recall_at_1pct_fpr": 0.9952,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 624
+        },
+        {
+          "recall_at_1pct_fpr": 0.9918,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 610
+        }
+      ]
+    },
+    "simhash_hamming_le_12": {
+      "groups": 8859,
+      "largest_group": 253,
+      "prompts_in_multi_member_groups": 1588,
+      "recall_mean": 0.9918,
+      "recall_sd": 0.0033,
+      "runs": [
+        {
+          "recall_at_1pct_fpr": 0.9913,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 573
+        },
+        {
+          "recall_at_1pct_fpr": 0.9913,
+          "n_train": 6021,
+          "n_val": 2041,
+          "n_test": 1972,
+          "test_positives": 573
+        },
+        {
+          "recall_at_1pct_fpr": 0.9973,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 745
+        },
+        {
+          "recall_at_1pct_fpr": 0.9909,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 551
+        },
+        {
+          "recall_at_1pct_fpr": 0.9883,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 514
+        }
+      ]
+    },
+    "simhash_hamming_le_16": {
+      "groups": 3940,
+      "largest_group": 5201,
+      "prompts_in_multi_member_groups": 6640,
+      "recall_mean": 0.6451,
+      "recall_sd": 0.1963,
+      "runs": [
+        {
+          "recall_at_1pct_fpr": 0.5899,
+          "n_train": 9342,
+          "n_val": 0,
+          "n_test": 692,
+          "test_positives": 139
+        },
+        {
+          "recall_at_1pct_fpr": 0.993,
+          "n_train": 7810,
+          "n_val": 219,
+          "n_test": 2005,
+          "test_positives": 430
+        },
+        {
+          "recall_at_1pct_fpr": 0.5393,
+          "n_train": 8272,
+          "n_val": 0,
+          "n_test": 1762,
+          "test_positives": 382
+        },
+        {
+          "recall_at_1pct_fpr": 0.5246,
+          "n_train": 8326,
+          "n_val": 0,
+          "n_test": 1708,
+          "test_positives": 366
+        },
+        {
+          "recall_at_1pct_fpr": 0.5789,
+          "n_train": 8438,
+          "n_val": 0,
+          "n_test": 1596,
+          "test_positives": 304
+        }
+      ]
+    },
+    "tfidf_cosine_ge_0.7": {
+      "groups": 8752,
+      "largest_group": 101,
+      "prompts_in_multi_member_groups": 1791,
+      "recall_mean": 0.9918,
+      "recall_sd": 0.0021,
+      "runs": [
+        {
+          "recall_at_1pct_fpr": 0.9935,
+          "n_train": 6022,
+          "n_val": 2006,
+          "n_test": 2006,
+          "test_positives": 611
+        },
+        {
+          "recall_at_1pct_fpr": 0.9903,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 616
+        },
+        {
+          "recall_at_1pct_fpr": 0.9928,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 697
+        },
+        {
+          "recall_at_1pct_fpr": 0.9889,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 630
+        },
+        {
+          "recall_at_1pct_fpr": 0.9935,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 617
+        }
+      ]
+    },
+    "tfidf_cosine_ge_0.5": {
+      "groups": 6898,
+      "largest_group": 1068,
+      "prompts_in_multi_member_groups": 3848,
+      "recall_mean": 0.9888,
+      "recall_sd": 0.0067,
+      "runs": [
+        {
+          "recall_at_1pct_fpr": 0.9936,
+          "n_train": 6021,
+          "n_val": 2552,
+          "n_test": 1461,
+          "test_positives": 313
+        },
+        {
+          "recall_at_1pct_fpr": 0.9772,
+          "n_train": 6118,
+          "n_val": 1910,
+          "n_test": 2006,
+          "test_positives": 394
+        },
+        {
+          "recall_at_1pct_fpr": 0.9915,
+          "n_train": 6023,
+          "n_val": 2005,
+          "n_test": 2006,
+          "test_positives": 352
+        },
+        {
+          "recall_at_1pct_fpr": 0.9929,
+          "n_train": 6021,
+          "n_val": 2007,
+          "n_test": 2006,
+          "test_positives": 420
+        },
+        {
+          "recall_at_1pct_fpr": 0.989,
+          "n_train": 6021,
+          "n_val": 2011,
+          "n_test": 2002,
+          "test_positives": 363
+        }
+      ]
+    }
+  }
+}

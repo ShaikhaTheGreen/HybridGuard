@@ -21,18 +21,22 @@ Headline results of the revised manuscript *"Certified Canonicalization: A Detec
 - Non-Latin context: an English payload encoded after a sentence in another script.
   - Arabic, Chinese, Japanese, Hindi and Thai contexts contain no fold-table characters and meet the hypothesis: 4,911 of 4,911 recovered.
   - Cyrillic or Greek contexts do not meet it: 90 of 443 recovered. This shows why the hypothesis is needed.
+  - With all four payloads (`results/tightness/context_check.json`), the three that are not changed by the context reach c\*(x) in 1,452 of 1,452 samples. The 353 unrecovered samples all use the benign weather payload, and only its context is folded.
 
 ## Benign cost and runtime
 
 - On 2,749 benign inputs in six slices, canonicalization adds one new false positive per detector (95% upper bound 0.2%). This is measured, not guaranteed.
 - The mixed-script gate never folds single-script non-Latin text. Other steps (whitespace, compatibility forms) can still change it.
 - Canonicalization takes 0.85 ms per prompt.
+- Source code (`results/benign_code/`): 984 HumanEvalPack snippets in six languages. c+ adds 0, 2 and 0 new false positives for B1, B2 and B3 (both B2 cases come from the de-leet helper), c\* alone adds none, and nothing is rejected or blocked.
+- Template overlap (`results/cluster_split/`): with group-aware splits, B1's recall at 1% FPR is 0.989 to 0.992 against 0.993 for a random split.
 
 ## Adaptive evaluation
 
 - The attacker is a defense-aware random search with up to eight times the base budget.
 - On the certified families, every detector stays within 0.01 of its clean recall.
 - Outside the class, the paper reports the worst case the search found, which includes composed attacks.
+- `results/family_grid/` collects the worst recall per family and detector (random search at 8x and score-guided attacker) into one table, Figure 3 of the paper.
 - Two attacks outside the original operator set (`results/uncertified/`): whole-word look-alike substitution,
   optionally padded with genuine Cyrillic letters, and per-word base64 or hex. The padded variant evades the
   blocking rule S1-S3 (B3 recall 0.00 at 8x). The opt-in signals S4 and S5 in `code/abstain.py` restore B3 to

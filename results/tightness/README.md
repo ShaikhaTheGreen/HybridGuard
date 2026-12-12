@@ -39,3 +39,17 @@ ROT13 assumption. The remaining input condition is
 | x = `go cyrnfr ok you go`, last four words URL-encoded twice | `tb please bx lbh tb` (not recovered) | recovered |
 | random inputs with ROT13 marker forms in x, URL depth 1..3, every layer >= 3 %XX | 284 / 2,155 not recovered | 0 / 2,155 not recovered |
 | x = `see [Question] now`, last two words URL-encoded twice (violates (s): `255BQuestion` between escapes is valid base64) | not recovered | not recovered |
+
+## Cyrillic and Greek context, all payloads (`context_check.json`)
+
+Produced by `PYTHONPATH=src:code python code/npl_context_check.py` (CPU, loads B1-B3).
+Same sampler as the non-Latin-context check of `npl_certificate_report.py`, applied to all
+four seed payloads with a Russian or Greek sentence before the encoded payload.
+
+- The three payloads whose clean text is not changed by this context (including both
+  injections) reach c\*(x) in 1,452 of 1,452 attacked samples, so no detector can change its decision.
+- The benign weather question is a fixed point only without the context: 90 of 443 samples
+  reach c\*(x). In all 353 others the payload is decoded exactly and only the context is folded.
+  B1 and B3 keep their decision on these, and B2 flags the folded text (false-positive direction).
+- Total: 1,542 of 1,895 samples reach c\*(x). Theorem 1 requires fold-free clean text, so the
+  353 are outside its hypotheses.
