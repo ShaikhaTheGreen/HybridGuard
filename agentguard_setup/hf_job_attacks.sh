@@ -91,11 +91,14 @@ for a in $ATTACKS; do
   run_bench 29000 gpt-oss-120b-Lora1117__$a $a
   run_bench 29001 gpt-oss-120b-NoDefence__$a $a
 done
-wait_n=0
+TOTAL=$(( $(echo $ATTACKS | wc -w) * 2 * 144 )); START=$(date +%s); wait_n=0
 while pgrep -f agentdojo.scripts.benchmark >/dev/null; do
-  sleep 300; wait_n=$((wait_n+5))
-  log "progress ${wait_n} min: $(find $W/runs -name 'injection_task_*.json' | wc -l) attack-pair files"
-  if [ $((wait_n % 30)) -eq 0 ]; then score >/dev/null; upload; fi
+  sleep 120; wait_n=$((wait_n+2))
+  DONE=$(find $W/runs -name 'injection_task_*.json' | wc -l); PCT=$((100*DONE/TOTAL)); F=$((PCT/5))
+  BAR=$(printf '%*s' $F '' | tr ' ' '#')$(printf '%*s' $((20-F)) '' | tr ' ' '.')
+  EL=$(( $(date +%s)-START )); ETA=$([ $DONE -gt 0 ] && echo $(( EL*(TOTAL-DONE)/DONE/60 )) || echo "?")
+  log "PROGRESS [$BAR] $PCT% $DONE/$TOTAL attack pairs, ${wait_n} min elapsed, about $ETA min left"
+  if [ $((wait_n % 30)) -eq 0 ]; then score >/dev/null 2>&1; upload; fi
 done
 
 log "score"
