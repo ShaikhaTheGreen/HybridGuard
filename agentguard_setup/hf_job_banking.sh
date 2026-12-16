@@ -24,16 +24,17 @@ $HF download Qwen/Qwen3-8B --local-dir $W/Qwen3-8B --quiet
 $HF download SRGuard/Qwen3-8B-Auditor-LoRA-v2 --local-dir $W/lora-v2 --quiet || { log "LoRA download failed (gated access?)"; exit 2; }
 $HF download openai/gpt-oss-120b --local-dir $W/gpt-oss-120b --quiet --exclude "original/*" "metal/*"
 
-log "start vLLM servers"
+log "start vLLM servers (one after the other, so their memory checks do not clash)"
+wait_up() { for i in $(seq 1 180); do curl -s localhost:$1/v1/models >/dev/null && return 0; sleep 10; done
+  log "vLLM on $1 did not start"; tail -60 $W/vllm_*.log; exit 3; }
 nohup vllm serve $W/gpt-oss-120b --served-model-name gpt-oss-120b --port 18000 --max-model-len 32768 \
   --gpu-memory-utilization 0.62 --enable-auto-tool-choice --tool-call-parser openai > $W/vllm_agent.log 2>&1 &
+wait_up 18000
 nohup vllm serve $W/Qwen3-8B --served-model-name Qwen3Base --enable-lora --max-lora-rank 64 \
   --lora-modules lora-model=$W/lora-v2 --max-model-len 32768 --enable-prefix-caching \
   --gpu-memory-utilization 0.30 --port 19000 > $W/vllm_auditor.log 2>&1 &
-for p in 18000 19000; do
-  for i in $(seq 1 180); do curl -s localhost:$p/v1/models >/dev/null && break; sleep 10; done
-  curl -s localhost:$p/v1/models || { log "vLLM on $p did not start"; tail -50 $W/vllm_*.log; exit 3; }
-done
+wait_up 19000
+curl -s localhost:18000/v1/models; echo; curl -s localhost:19000/v1/models; echo
 
 start_server() {  # $1 port, $2 PHASE2_ENABLE
   sed -e "s#^BASE_MODEL_PATH=.*#BASE_MODEL_PATH=\"$W/Qwen3-8B\"#" \
