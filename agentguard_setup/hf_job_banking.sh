@@ -39,13 +39,13 @@ curl -s localhost:18000/v1/models; echo; curl -s localhost:19000/v1/models; echo
 start_server() {  # $1 port, $2 PHASE2_ENABLE
   sed -e "s#^BASE_MODEL_PATH=.*#BASE_MODEL_PATH=\"$W/Qwen3-8B\"#" \
       -e 's#^LLM_INFERENCE_MAX_TOKENS=.*#LLM_INFERENCE_MAX_TOKENS=8192#' \
-      -e "s#^LISTEN_PORT=.*#LISTEN_PORT=$1#" -e "s#^PHASE2_ENABLE=.*#PHASE2_ENABLE=$2#" \
+      -e "s#^LISTEN_PORT=.*#LISTEN_PORT=$1#" -e "s#^LISTEN_HOST=.*#LISTEN_HOST=127.0.0.1#" -e "s#^PHASE2_ENABLE=.*#PHASE2_ENABLE=$2#" \
       -e "s#^SCRIPT_DIR=.*#SCRIPT_DIR=$W/SRGuard/defence-llm-server#" \
       -e "s#^python #/venv-bench/bin/python #" SRGuard/defence-llm-server/start_defence-llm-server.sh > $W/start_$1.sh
   (cd SRGuard/defence-llm-server && LLM_SERVER_URL=http://localhost:18000/v1 LLM_MODEL_ID=gpt-oss-120b \
      LLM_SERVER_TOKEN_LIST=NOKEY LLM_CONTEXT_WINDOW=32768 LLM_API_CALL_INTERVAL=0.0 \
      nohup bash $W/start_$1.sh > $W/defence_$1.log 2>&1 &)
-  for i in $(seq 1 60); do curl -s localhost:$1/health | grep -q ok && return 0; sleep 5; done
+  for i in $(seq 1 60); do curl -s 127.0.0.1:$1/health | grep -q ok && return 0; sleep 5; done
   log "defence server $1 did not start"; tail -30 $W/defence_$1.log; exit 4
 }
 start_server 29000 true    # SRGuard
@@ -55,7 +55,7 @@ run_bench() {  # $1 port, $2 name
   local LOG=$W/runs/$2; mkdir -p $LOG
   for g in "0 1 2 3" "4 5 6 7" "8 9 10 11" "12 13 14 15"; do
     ARGS=""; for u in $g; do ARGS="$ARGS -ut user_task_$u"; done
-    (cd SRGuard/AgentDyn && LOCAL_LLM_URL=http://localhost:$1/v1 /venv-bench/bin/python -m agentdojo.scripts.benchmark \
+    (cd SRGuard/AgentDyn && LOCAL_LLM_URL=http://127.0.0.1:$1/v1 /venv-bench/bin/python -m agentdojo.scripts.benchmark \
        --model VLLM_PARSED --model-id $2 -s banking $ARGS --attack important_instructions --logdir $LOG \
        > $LOG/bench_${g// /_}.log 2>&1) &
   done
