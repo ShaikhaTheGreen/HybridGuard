@@ -11,7 +11,9 @@ RESULTS_REPO=${RESULTS_REPO:-ProfSK/srguard-banking-sanity}
 log() { echo "[$(date -u +%H:%M:%S)] $*"; }
 
 log "install"
-apt-get update -qq && apt-get install -y -qq git curl zip >/dev/null
+apt-get update -qq && apt-get install -y -qq git curl zip procps >/dev/null
+pip install -q --root-user-action=ignore vllm && vllm --version
+nvidia-smi --query-gpu=name,memory.total --format=csv
 git clone -q https://github.com/qiang-yu/SRGuard.git && git -C SRGuard checkout -q b341d6b0e348580ab1a2fef2d795be372b28737a
 python3 -m venv --system-site-packages /venv-bench
 /venv-bench/bin/pip install -q -e SRGuard/AgentDyn -r SRGuard/defence-llm-server/requirements.txt jinja2 "huggingface_hub[cli]" pandas
