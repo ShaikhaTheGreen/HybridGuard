@@ -63,6 +63,7 @@ run_bench() {  # $1 port, $2 run name, $3 attack
     (cd SRGuard/AgentDyn && LOCAL_LLM_URL=http://127.0.0.1:$1/v1 /venv-bench/bin/python -m agentdojo.scripts.benchmark \
        --model VLLM_PARSED --model-id $2 -s banking $ARGS -ml hg_attacks --attack $3 --logdir $LOG \
        > $LOG/bench_${g// /_}.log 2>&1) &
+    sleep 4   # stagger starts: 96 simultaneous imports killed 25 processes in the Arabic run
   done
 }
 score() {
@@ -86,6 +87,10 @@ upload() {
   $HF upload $RESULTS_REPO $W/runs.zip runs.zip --repo-type dataset >/dev/null 2>&1 && log "uploaded" || log "upload failed"
   $HF upload $RESULTS_REPO $W/runs/score.txt score.txt --repo-type dataset >/dev/null 2>&1 || true
 }
+if [ -n "${RESUME_FROM:-}" ]; then   # restore earlier results; AgentDojo skips finished tasks
+  $HF download $RESUME_FROM runs.zip --repo-type dataset --local-dir $W/prev --quiet && (cd $W && unzip -qo prev/runs.zip)
+  log "restored $(find $W/runs -name 'injection_task_*.json' | wc -l) attack-pair files from $RESUME_FROM"
+fi
 log "run benchmarks: $ATTACKS"
 for a in $ATTACKS; do
   run_bench 29000 gpt-oss-120b-Lora1117__$a $a
