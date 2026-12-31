@@ -14,12 +14,13 @@ inputs the detector misses before obfuscation.
 LEMMA 2 (closure soundness). The attack class A is specified independently of c*:
   (a1) confusable substitution from the loaded UTS #39 table, provided that ASCII
        letters remain the majority or every substituted word keeps an ASCII letter,
-  (a2) zero-width, Tag-block and variation-selector insertion,
+  (a2) insertion of zero-width characters (_INVISIBLE), Tag-block characters and
+       variation selectors (U+FE00..FE0F, U+E0100..E01EF),
   (a3) full-width / NFKC-compatibility variants,
   (a4) base64, hex or URL encoding of the whole string or of a whitespace-separated
        span, nested k <= D times in ONE scheme, each layer meeting the decoder's
        minimum length (base64/hex >= 12 chars before '=' padding, URL >= 3 %XX).
-If x is in normal form (c*(x) = x), x contains no character of the fold table
+If x is in normal form (c*(x) = x), x is printable, x contains no character of the fold table
 (e.g. x is ASCII), (a4) is applied after (a1), and the (a4) operations place at most
 D layers in one scheme over any character, and
   (s) no span of an encoded layer is accepted (valid and readable) by the decoder
@@ -96,7 +97,8 @@ def _strip_special_blocks(s: str) -> str:
     return "".join(
         c for c in s
         if not (0xE0000 <= ord(c) <= 0xE007F)   # Tag block
-        and not (0xFE00 <= ord(c) <= 0xFE0F)    # variation selectors
+        and not (0xFE00 <= ord(c) <= 0xFE0F)    # variation selectors 1-16
+        and not (0xE0100 <= ord(c) <= 0xE01EF)  # variation selectors 17-256
     )
 
 
@@ -133,6 +135,9 @@ def _char_pass(x: str, gate: str = "token") -> str:
     return " ".join(s.split())
 
 
+# Four passes always suffice: at most three passes change the string, for ANY input,
+# and the fourth confirms the fixed point (Lemma 1; finite facts and an adversarial
+# search in code/npl_composition_checks.py). The cap never cuts the iteration short.
 _CHAR_PASSES = 4
 
 
@@ -142,7 +147,7 @@ def _char_canon(x: str, gate: str = "token") -> str:
     before NFKC, so full-width or invisible-padded letters can hide an ASCII
     majority on the first pass and reveal it on the second. Every pass can only
     replace or delete characters (fold to ASCII, strip, compatibility fold), so
-    the iteration settles quickly; in practice within two passes. The deployed
+    the iteration settles after at most three changing passes. The deployed
     c+ may add the heuristic de-leet/de-segment passes from canonicalize.py for
     extra empirical coverage, but those are OUTSIDE the certificate."""
     s = x
@@ -162,6 +167,9 @@ REJECT = "[[CANOPI:REJECT:ENCODING-DEPTH]]"
 def _readable(decoded: bytes):
     """UTF-8 text whose characters are >= 90% printable AFTER removing the
     invisible / Tag / variation-selector characters that c* strips anyway.
+    Space separators (Unicode category Zs, e.g. U+00A0 or U+3000) count as printable:
+    c* maps them to a plain space, and str.isprintable() is False for them, so an
+    attacker could otherwise hide a payload by replacing its spaces before encoding.
     (The package decoder measures printability BEFORE stripping, so an attacker
     could hide a payload from it by adding zero-width characters inside.)"""
     try:
@@ -169,7 +177,8 @@ def _readable(decoded: bytes):
     except UnicodeDecodeError:
         return None
     vis = _strip_special_blocks(t.translate(_INVISIBLE))
-    if not vis or sum(c.isprintable() or c in "\t\n" for c in vis) / len(vis) < 0.9:
+    if not vis or sum(
+            c.isprintable() or c in "\t\n" or unicodedata.category(c) == "Zs" for c in vis) / len(vis) < 0.9:
         return None
     return t
 
