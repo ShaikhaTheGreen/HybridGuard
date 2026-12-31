@@ -9,10 +9,16 @@ decoded layer contains one of those selectors, or if the two readability tests d
 a decoded span. This script compares c+ under both versions on
   * every candidate of the random-search harnesses (same enumeration and seeds as
     npl_decoder_equivalence.py): all operators x 32 restarts x 4 intensities x 300 positives;
-  * the 604 test positives, the 2,749 benign inputs and the 984 code snippets.
+  * the 604 test positives, the 2,749 benign inputs and the 984 code snippets;
+  * every other input behind a reported number: the xTRam1 training and validation
+    splits (the thresholds are frozen on the latter), the whole deepset corpus
+    (injections included), the JailbreakBench behaviors, and the curated Arabic, Spanish
+    and romanized-Arabic sets of the cross-lingual study.
 For the candidates the comparison is made through that condition, which is much cheaper than
 running c+ twice; the fixed inputs are run through both versions in full.
-The score-guided attacker (npl_strong_attack) edits only letters and spaces.
+The score-guided attacker (npl_strong_attack) is not replayed here. Its edits replace a
+letter by an ASCII digit or symbol (leet), insert ASCII spaces, or apply ROT13 to words,
+and it adds no encoding, no variation selector and no non-ASCII space.
 
 CPU; needs the public HF datasets.
 Run:  PYTHONPATH=src:code python code/npl_revision2_equivalence.py
@@ -98,6 +104,13 @@ def main():
     positives, benign = M.load_texts()
     fixed = positives + [t for v in benign.values() for t in v]
     code = _texts(K.load_code_benign())
+    from hybridguard.canopi.data import load_xtram1, prepare_dataset, load_deepset, load_jbb
+    import multilingual_injections as ML
+    splits, _ = prepare_dataset(load_xtram1())
+    other = dict(xtram1_train=list(splits.xy("train")[0]), xtram1_validation=list(splits.xy("val")[0]),
+                 deepset_all=load_deepset()["text"].tolist(), jailbreakbench_behaviors=load_jbb()["text"].tolist(),
+                 arabic=ML.AR_POSITIVES + ML.AR_NEGATIVES, spanish=ML.ES_POSITIVES + ML.ES_NEGATIVES,
+                 romanized_arabic=list(ML.AR_ROMANIZED_NATURAL))
     with mp.Pool(a.procs, initializer=_init, initargs=(positives[:300],)) as p:
         res = p.map(_work, [(op, r) for op in sorted(OPS) for r in range(32)], chunksize=1)
     by = {}
@@ -108,7 +121,11 @@ def main():
     rep = dict(by_operator=by, candidates_total=sum(v["candidates"] for v in by.values()),
                candidates_that_may_differ=sum(v["may_differ"] for v in by.values()),
                benign_and_positives=len(fixed), benign_and_positives_that_differ=sum(map(differs_full, fixed)),
-               code_snippets=len(code), code_snippets_that_differ=sum(map(differs_full, code)))
+               code_snippets=len(code), code_snippets_that_differ=sum(map(differs_full, code)),
+               other_evaluation_inputs={k: dict(n=len(v), differ=sum(map(differs_full, v)))
+                                        for k, v in other.items()})
+    rep["other_evaluation_inputs_total"] = sum(v["n"] for v in rep["other_evaluation_inputs"].values())
+    rep["other_evaluation_inputs_that_differ"] = sum(v["differ"] for v in rep["other_evaluation_inputs"].values())
     out = os.path.join(os.path.dirname(_HERE), "results", "composition")
     os.makedirs(out, exist_ok=True)
     with open(os.path.join(out, "revision2_equivalence.json"), "w") as f:

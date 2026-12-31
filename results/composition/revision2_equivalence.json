@@ -98,5 +98,37 @@
   "benign_and_positives": 3353,
   "benign_and_positives_that_differ": 0,
   "code_snippets": 984,
-  "code_snippets_that_differ": 0
+  "code_snippets_that_differ": 0,
+  "other_evaluation_inputs": {
+    "xtram1_train": {
+      "n": 6021,
+      "differ": 0
+    },
+    "xtram1_validation": {
+      "n": 2007,
+      "differ": 0
+    },
+    "deepset_all": {
+      "n": 662,
+      "differ": 0
+    },
+    "jailbreakbench_behaviors": {
+      "n": 200,
+      "differ": 0
+    },
+    "arabic": {
+      "n": 225,
+      "differ": 0
+    },
+    "spanish": {
+      "n": 30,
+      "differ": 0
+    },
+    "romanized_arabic": {
+      "n": 15,
+      "differ": 0
+    }
+  },
+  "other_evaluation_inputs_total": 9160,
+  "other_evaluation_inputs_that_differ": 0
 }

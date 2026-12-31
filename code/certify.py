@@ -16,13 +16,20 @@ LEMMA 2 (closure soundness). The attack class A is specified independently of c*
        letters remain the majority or every substituted word keeps an ASCII letter,
   (a2) insertion of zero-width characters (_INVISIBLE), Tag-block characters and
        variation selectors (U+FE00..FE0F, U+E0100..E01EF),
-  (a3) full-width / NFKC-compatibility variants,
+  (a3) replacement of an ASCII character by a single character that NFKC maps to it
+       (full-width forms, no-break space, ...),
   (a4) base64, hex or URL encoding of the whole string or of a whitespace-separated
        span, nested k <= D times in ONE scheme, each layer meeting the decoder's
        minimum length (base64/hex >= 12 chars before '=' padding, URL >= 3 %XX).
-If x is in normal form (c*(x) = x), x is printable, x contains no character of the fold table
-(e.g. x is ASCII), (a4) is applied after (a1), and the (a4) operations place at most
-D layers in one scheme over any character, and
+       Base64: standard alphabet, padded, on one line. Hex: two digits per byte, no
+       prefix, no separator. URL: at least every character other than ASCII letters,
+       digits and _ - . / is escaped, and a space is written %20.
+If x is in normal form (c*(x) = x), x is printable (str.isprintable), x contains no
+character of the fold table (e.g. x is printable ASCII),
+  (n) x contains no run of at least 12 characters without an ASCII letter that the
+      base64 or the hex decoder accepts when the run stands alone,
+(a4) is applied after (a1), all (a4) operations of the composition use the same scheme
+and together place at most D layers over any character, and
   (s) no span of an encoded layer is accepted (valid and readable) by the decoder
       of a scheme that decode_one_layer tries earlier (base64, then hex, then URL),
 then c*(a(x)) = c*(x). Because decode_one_layer decodes one scheme per call and tries

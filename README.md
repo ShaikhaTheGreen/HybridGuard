@@ -14,7 +14,7 @@ The learned reference detector in this repository, **CANOPI (CANOnicalization + 
 |------|------|
 | `src/hybridguard/canonicalize.py` | The canonicalizer and CLI (the installable package). |
 | `code/certify.py` | The certificate checker: closure membership, the idempotence verifier, and the closure-soundness check. |
-| `code/tr39_fold.py`, `code/confusables_table.py` | Full Unicode UTS#39 confusable fold (539 entries) applied under a mixed-script gate. |
+| `code/tr39_fold.py`, `code/confusables_table.py` | Full Unicode UTS#39 confusable fold (539 entries, plus the NFKC images of three of them, 542 loaded) applied under a mixed-script gate. |
 | `src/hybridguard/canopi/` | The learned reference detector (frozen encoder + projection head). |
 | `notebooks/CANOPI_Manuscript_Results.ipynb` | One-run reproducibility notebook: regenerates every table and figure in the manuscript. |
 | `tests/` | Unit tests for the canonicalizer and the certificate. |
@@ -60,7 +60,7 @@ pytest tests/
 
 Open `notebooks/CANOPI_Manuscript_Results.ipynb` in Colab and run top to bottom; it writes every table and figure the manuscript reports into one bundle. The certificate numbers (idempotence 1.0, per-detector decision invariance 1.0) reproduce on CPU via `code/certify.py` and `tests/`; the learned-detector results use a GPU.
 
-**On closure-soundness.** On the standardized certified class (NFKC, invisible-character stripping, the full UTS#39 fold, and bounded decoding) soundness is ≈1.0, reported as 0.9999 at corpus scale in the manuscript. The `certify.py` self-check may print a slightly lower combined figure because it also exercises the heuristic de-leet and de-segment passes, which are best-effort helpers that lie outside the certified closure.
+**On closure-soundness.** On the standardized certified class (NFKC, invisible-character stripping, the full UTS#39 fold, and bounded decoding) soundness is 1.0 on the sampled class (5,120 of 5,120 sampled obfuscations in the manuscript). The `certify.py` self-check may print a slightly lower combined figure because it also exercises the heuristic de-leet and de-segment passes, which are best-effort helpers that lie outside the certified closure.
 
 ## Datasets
 
