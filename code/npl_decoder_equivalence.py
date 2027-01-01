@@ -9,8 +9,9 @@ DecodeOneLayer call) and the former decoder (all schemes in one call, then ROT13
     the four intensities, the same seeds, on the first 300 xTRam1 test positives
     (candidates do not depend on the detector, so equal c+ outputs imply equal results);
   * the 2,749 benign inputs and the 604 test positives.
-The score-guided attacker (npl_strong_attack) edits only letters and spaces (leet,
-spacing, ROT13 of words) and does not add encodings.
+The score-guided attacker (npl_strong_attack) is not replayed here. Its edits replace a
+letter by an ASCII digit or symbol (leet), insert ASCII spaces, or apply ROT13 to words,
+and it does not add encodings.
 
 CPU, about 10 min with 4 processes; needs the public HF datasets.
 Run:  PYTHONPATH=src:code python code/npl_decoder_equivalence.py

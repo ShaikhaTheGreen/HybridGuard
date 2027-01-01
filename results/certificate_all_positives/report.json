@@ -38,31 +38,46 @@
     "positives": 604,
     "excluded_by_hypothesis": {
       "reject": 0,
-      "fold_table_char": 0
+      "fold_table_char": 0,
+      "decodable_run_without_letters": 0
     },
-    "eligible": 604,
+    "eligible": 602,
+    "clean_text_not_printable": {
+      "prompts": 2,
+      "closure": {
+        "ok": 32,
+        "n": 32
+      },
+      "extended_meeting_the_other_hypotheses": {
+        "ok": 21,
+        "n": 21
+      },
+      "characters": {
+        "U+009D": 4
+      }
+    },
     "closure_soundness": {
-      "ok": 9664,
-      "n": 9664
+      "ok": 9632,
+      "n": 9632
     },
     "extended_single_scheme_eligible": {
       "by_scheme": {
         "base64": {
-          "ok": 2253,
-          "n": 2253
+          "ok": 2247,
+          "n": 2247
         },
         "hex": {
-          "ok": 2342,
-          "n": 2342
+          "ok": 2335,
+          "n": 2335
         },
         "url": {
-          "ok": 2265,
-          "n": 2265
+          "ok": 2257,
+          "n": 2257
         }
       },
       "total": {
-        "ok": 6860,
-        "n": 6860
+        "ok": 6839,
+        "n": 6839
       }
     },
     "extended_eligible_violating_a1": {
@@ -118,31 +133,46 @@
     "positives": 604,
     "excluded_by_hypothesis": {
       "reject": 0,
-      "fold_table_char": 0
+      "fold_table_char": 0,
+      "decodable_run_without_letters": 0
     },
-    "eligible": 604,
+    "eligible": 602,
+    "clean_text_not_printable": {
+      "prompts": 2,
+      "closure": {
+        "ok": 31,
+        "n": 32
+      },
+      "extended_meeting_the_other_hypotheses": {
+        "ok": 21,
+        "n": 21
+      },
+      "characters": {
+        "U+009D": 4
+      }
+    },
     "closure_soundness": {
-      "ok": 9619,
-      "n": 9664
+      "ok": 9588,
+      "n": 9632
     },
     "extended_single_scheme_eligible": {
       "by_scheme": {
         "base64": {
-          "ok": 2238,
-          "n": 2253
+          "ok": 2232,
+          "n": 2247
         },
         "hex": {
-          "ok": 2342,
-          "n": 2342
+          "ok": 2335,
+          "n": 2335
         },
         "url": {
-          "ok": 2265,
-          "n": 2265
+          "ok": 2257,
+          "n": 2257
         }
       },
       "total": {
-        "ok": 6845,
-        "n": 6860
+        "ok": 6824,
+        "n": 6839
       }
     },
     "extended_eligible_violating_a1": {

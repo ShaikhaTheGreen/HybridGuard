@@ -7,7 +7,7 @@ The base canonicalizer (canonicalize.py) folds confusables with a 40-entry hand
 map. That makes the certificate's closure-soundness incomplete (~0.88 in
 certify.py) because an attacker can use a look-alike outside the 40 entries. This
 module folds against the full UTS #39-derived table (confusables_table.py, 539
-cross-script entries) so the closure equals the standard and soundness reaches 1.0.
+cross-script entries, plus the NFKC images of three of them, so 542 are loaded) so the closure equals the standard and soundness reaches 1.0.
 
 THE FPR RISK AND HOW IT IS ADDRESSED HERE
 -----------------------------------------
